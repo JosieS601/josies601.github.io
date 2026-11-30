@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny History Uploader – TikTok login</title>
+<style>body{font-family:Georgia,serif;max-width:640px;margin:48px auto;padding:0 20px;line-height:1.6;color:#2a2420;background:#f6efe3}
+code{display:block;word-break:break-all;background:#fff;padding:12px;border:1px solid #c9b9a0}button{margin-top:10px;padding:8px 16px}</style>
+</head><body>
+<h1>TikTok login</h1>
+<p id="msg">Reading the login result…</p>
+<code id="code"></code>
+<button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent)">Copy code</button>
+<p>Paste this code into the Terminal window that asked for it. Nothing is sent anywhere from this page.</p>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('code')) { document.getElementById('msg').textContent = 'Login OK. Your one-time code:'; document.getElementById('code').textContent = q.get('code'); }
+else { document.getElementById('msg').textContent = 'No code received: ' + (q.get('error_description') || q.get('error') || 'unknown error'); }
+</script>
+</body></html>
