@@ -33,7 +33,7 @@ OUTPUT = HERE / "output"
 STATE_FILE = HERE / "voice_state.json"
 PRON_FILE = HERE / "pronunciation.tsv"
 
-VOICE_TITLE = "白川政经-老颜"
+VOICE_TITLE = "白川政经-老颜-1120"  # 默认声音（用户选定）
 DEFAULT_MODEL = "s2.1-pro"
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".mp4", ".mov", ".webm"}
 
@@ -233,14 +233,42 @@ def split_chunks(text: str, limit: int) -> list[str]:
     return chunks
 
 
+PAUSE_RE = re.compile(r"<#\s*([0-9]*\.?[0-9]+)\s*#>")
+
+
+def build_plan(text: str, limit: int, gap: float) -> list[tuple[str, float]]:
+    """把文稿变成 [(要念的文字, 念完后停顿秒数)]。
+
+    支持 MiniMax 的停顿写法 <#0.8#>：标记处插入精确的 0.8 秒静音。
+    没有标记的地方（长段落内部切开的位置、空行分段处）用默认 gap。
+    """
+    plan: list[tuple[str, float]] = []
+    pieces = PAUSE_RE.split(text)  # 文字, 秒数, 文字, 秒数, ..., 文字
+    for idx in range(0, len(pieces), 2):
+        seg = pieces[idx]
+        pause = float(pieces[idx + 1]) if idx + 1 < len(pieces) else 0.0
+        seg_chunks = split_chunks(seg, limit)
+        if not seg_chunks:
+            if plan and pause:  # 连续两个标记：停顿累加
+                plan[-1] = (plan[-1][0], plan[-1][1] + pause)
+            continue
+        for c in seg_chunks[:-1]:
+            plan.append((c, gap))
+        plan.append((seg_chunks[-1], pause if idx + 1 < len(pieces) else gap))
+    if plan and PAUSE_RE.search(text) is None:
+        plan[-1] = (plan[-1][0], 0.0)
+    return plan
+
+
 def cmd_speak(args) -> None:
     script = Path(args.script).resolve()
     if not script.exists():
         sys.exit(f"找不到文稿：{script}")
     text = apply_pronunciation(clean_script(script.read_text("utf-8")))
-    chunks = split_chunks(text, args.chunk)
-    if not chunks:
+    plan = build_plan(text, args.chunk, args.gap)  # [(文字, 之后停顿秒数)]
+    if not plan:
         sys.exit("文稿是空的。")
+    chunks = [c for c, _ in plan]
 
     from fishaudio.types import Prosody, TTSConfig
 
@@ -251,7 +279,11 @@ def cmd_speak(args) -> None:
     parts = work / "parts"
     parts.mkdir(parents=True, exist_ok=True)
     (work / "chunks.txt").write_text(
-        "\n".join(f"{i+1:03d}\t{c}" for i, c in enumerate(chunks)), "utf-8")
+        "\n".join(f"{i+1:03d}\t停{pause:.2f}s\t{c}" for i, (c, pause) in enumerate(plan)), "utf-8")
+
+    # 文稿改过之后，编号相同但文字不同的段要重做
+    manifest_file = work / "manifest.json"
+    manifest = json.loads(manifest_file.read_text("utf-8")) if manifest_file.exists() else {}
 
     config = TTSConfig(
         format="wav",
@@ -263,12 +295,14 @@ def cmd_speak(args) -> None:
         top_p=args.top_p,
     )
     total_chars = sum(len(c) for c in chunks)
-    print(f"文稿 {total_chars} 字，分成 {len(chunks)} 段，模型 {args.model}，语速 {args.speed}")
+    print(f"文稿 {total_chars} 字，分成 {len(chunks)} 段，声音 {args.voice or '默认'}，模型 {args.model}，语速 {args.speed}")
 
     only = set(int(x) for x in args.redo.split(",")) if args.redo else None
     for i, chunk in enumerate(chunks, 1):
         out = parts / f"{i:03d}.wav"
-        if out.exists() and not (only and i in only):
+        key = f"{i:03d}"
+        same_text = manifest.get(key) == chunk
+        if out.exists() and same_text and not (only and i in only):
             continue
         for attempt in range(4):
             try:
@@ -281,25 +315,35 @@ def cmd_speak(args) -> None:
                 wait = 2 ** (attempt + 1)
                 print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
                 time.sleep(wait)
+        manifest[key] = chunk
+        manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
         print(f"  [{i}/{len(chunks)}] {duration(out):5.1f} 秒  {chunk[:24]}…")
 
-    # 段与段之间插一小段静音，再拼接、统一响度
-    gap = work / "gap.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-         f"anullsrc=r=44100:cl=mono", "-t", str(args.gap), str(gap)])
+    # 每段去掉首尾静音，再按计划插入精确的停顿，拼接后统一响度
+    trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
+            "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse")
     lst = work / "concat.txt"
+    silences: dict[str, Path] = {}
     with lst.open("w", encoding="utf-8") as f:
-        for i in range(1, len(chunks) + 1):
+        for i, (_, pause) in enumerate(plan, 1):
             p = parts / f"{i:03d}.wav"
+            n = p.with_suffix(".n.wav")
             run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-ac", "1", "-ar", "44100",
-                 str(p.with_suffix(".n.wav"))])
-            f.write(f"file '{p.with_suffix('.n.wav')}'\nfile '{gap}'\n")
+                 "-af", trim, str(n)])
+            f.write(f"file '{n}'\n")
+            if pause > 0:
+                k = f"{pause:.2f}"
+                if k not in silences:
+                    silences[k] = work / f"sil_{k}.wav"
+                    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                         "anullsrc=r=44100:cl=mono", "-t", k, str(silences[k])])
+                f.write(f"file '{silences[k]}'\n")
     final_wav = work / f"{name}_老颜.wav"
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
          "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(final_wav)])
     final_mp3 = final_wav.with_suffix(".mp3")
     run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
-    for p in parts.glob("*.n.wav"):
+    for p in list(parts.glob("*.n.wav")) + list(silences.values()):
         p.unlink()
     print(f"\n完成：{final_wav}\n      {final_mp3}\n总时长 {duration(final_wav)/60:.1f} 分钟")
     print(f"某段念得不好：查 {work/'chunks.txt'} 里的编号，然后加 --redo 3,7 重新合成那几段。")

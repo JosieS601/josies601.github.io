@@ -23,7 +23,7 @@ description: 《白川政经》长视频项目的配音技能：用 Fish Audio �
 
 可以并存多个老颜声音（不同语气各克隆一个）：`clone --only <样本名> --title <名字>`，`speak/status --voice <名字>` 选择；不写 `--voice` 用第一个克隆的。`transcribe` 用 Fish Audio 语音识别给样本生成逐字稿，克隆前先跑它。
 
-已有声音：`白川政经-老颜-1120`（51 秒录音）、`白川政经-老颜-minimax`（13 秒录音）。
+已有声音：`白川政经-老颜-1120`（51 秒录音，**用户选定的默认声音，以后都用它**）、`白川政经-老颜-minimax`（13 秒录音，备用）。
 
 voice_state.json 丢了（容器重建）也没关系：脚本会按标题在账号里找回模型，不要重复 clone。
 
@@ -33,6 +33,8 @@ voice_state.json 丢了（容器重建）也没关系：脚本会按标题在账
 python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed 1.0] [--model s2.1-pro]
 ```
 
+- 支持 MiniMax 的停顿写法 `<#0.8#>`：在标记处插入精确的 0.8 秒静音（每段首尾的静音会先裁掉，所以停顿就是标记写的秒数）。用户的文稿通常带这种标记，原样保留即可。
+- 文稿存到 `baichuan-zhengjing/scripts/<名字>.txt`（该目录已被 gitignore，发布前不进公开仓库）。
 - 会自动去掉 Markdown 记号和 `【画面：…】`、`[B-roll]` 这类方括号备注，只念正文。
 - 按句子切成每段 ≤300 字分别合成，段间 0.35 秒停顿，再拼接并统一到 -16 LUFS。
 - 输出：`baichuan-zhengjing/voice/output/<文稿名>/<文稿名>_老颜.wav` 和 `.mp3`；分段编号在 `chunks.txt`。
@@ -40,7 +42,11 @@ python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed
 - 某几段念得不好：`--redo 3,7` 只重做那几段。
 - 多音字、缩写、数字读错：加到 `baichuan-zhengjing/voice/pronunciation.tsv`（原文<TAB>念法），再 `--redo` 对应段。
 
-做完用 SendUserFile 把 MP3 发给用户。
+做完先用 Fish Audio 语音识别把成品反听一遍，和原稿逐字对比，再用 SendUserFile 把 MP3（试听）和 WAV（剪辑用）发给用户。
+
+## 价格（2026-12-02 实测）
+
+按 UTF-8 字节计费，15 美元 / 100 万字节。一个汉字 3 字节，数字和英文 1 字节，停顿标记不计费。约等于每 1000 个汉字 0.045 美元。一期 ~1077 字的开场实扣 0.046725 美元。扣费会延迟几十秒才出现在余额里。
 
 ## 隐私（重要）
 

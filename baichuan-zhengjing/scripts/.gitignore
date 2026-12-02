@@ -1,0 +1,5 @@
+# 文稿在视频发布前不进公开仓库
+*
+!.gitkeep
+!试音.txt
+!.gitignore
