@@ -338,7 +338,8 @@ def cmd_speak(args) -> None:
                     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
                          "anullsrc=r=44100:cl=mono", "-t", k, str(silences[k])])
                 f.write(f"file '{silences[k]}'\n")
-    final_wav = work / (f"{name}.wav" if args.wav_only else f"{name}_老颜.wav")
+    base = Path(name).name
+    final_wav = work / (f"{base}.wav" if args.wav_only else f"{base}_老颜.wav")
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
          "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(final_wav)])
     final_mp3 = final_wav.with_suffix(".mp3")
