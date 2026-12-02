@@ -17,9 +17,13 @@ description: 《白川政经》长视频项目的配音技能：用 Fish Audio �
 ## 第一次：克隆老颜的声音
 
 1. 把用户给的老颜录音放进 `baichuan-zhengjing/voice/samples/`。理想样本：总共 30 秒～3 分钟，只有老颜一个人，无背景音乐、无回声，正常口播语气（最好就是他讲政经的那种语气）。有逐字稿就存成同名 `.txt`。
-2. `python3 baichuan-zhengjing/voice/laoyan_voice.py prepare` —— 转成单声道 44.1k、去首尾静音、统一响度，并报时长。时长不够就告诉用户再要素材，不要硬克隆。
+2. `python3 baichuan-zhengjing/voice/laoyan_voice.py prepare`，再跑 `transcribe` 生成逐字稿 —— 转成单声道 44.1k、去首尾静音、统一响度，并报时长。时长不够就告诉用户再要素材，不要硬克隆。
 3. `python3 baichuan-zhengjing/voice/laoyan_voice.py clone` —— 在 Fish Audio 建私有（private）模型“白川政经-老颜”，voice_id 写进 `voice_state.json`。
 4. 先用一小段（3～5 句）试念，把结果发给用户听，确认像老颜再念整篇。
+
+可以并存多个老颜声音（不同语气各克隆一个）：`clone --only <样本名> --title <名字>`，`speak/status --voice <名字>` 选择；不写 `--voice` 用第一个克隆的。`transcribe` 用 Fish Audio 语音识别给样本生成逐字稿，克隆前先跑它。
+
+已有声音：`白川政经-老颜-1120`（51 秒录音）、`白川政经-老颜-minimax`（13 秒录音）。
 
 voice_state.json 丢了（容器重建）也没关系：脚本会按标题在账号里找回模型，不要重复 clone。
 

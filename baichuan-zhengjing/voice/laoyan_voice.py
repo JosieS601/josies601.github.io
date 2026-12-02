@@ -5,7 +5,11 @@
   prepare  把 samples/ 里的原始录音整理成干净的单声道 WAV，并检查时长
   clone    用整理好的样本在 Fish Audio 上建一个私有声音模型，记下 voice_id
   speak    用老颜的声音念一篇文稿，分段合成后拼成一个完整音频
+  transcribe  用 Fish Audio 语音识别给样本生成逐字稿（克隆更准）
   status   查看当前声音模型的状态
+
+可以同时存在多个老颜声音（比如不同语气的录音各克隆一个），
+clone --only 样本名 --title 名字 创建，speak/status 用 --voice 名字 选择。
 
 API Key 从环境变量 FISH_API_KEY 读取；在云端会话里由网络代理注入，
 所以没有设置时会自动填一个占位值。
@@ -99,12 +103,32 @@ def cmd_prepare(args) -> None:
     print("如果有对应的逐字稿，把它存成同名 .txt 放在 samples/ 里（例如 a.wav ↔ a.txt），克隆会更准。")
 
 
+# ---------- transcribe ----------
+
+def cmd_transcribe(args) -> None:
+    files = sorted(PREPARED.glob("*.wav")) if PREPARED.exists() else []
+    if not files:
+        sys.exit("先运行 prepare。")
+    fa = client()
+    for f in files:
+        t = SAMPLES / (f.stem + ".txt")
+        if t.exists() and not args.force:
+            print(f"  {t.name} 已存在，跳过（--force 重做）")
+            continue
+        r = fa.asr.transcribe(audio=f.read_bytes(), language="zh", include_timestamps=False)
+        t.write_text(r.text.strip() + "\n", "utf-8")
+        print(f"  {f.stem}: {r.text.strip()}")
+    print("请核对逐字稿，有错字直接改对应的 .txt，再运行 clone。")
+
+
 # ---------- clone ----------
 
 def cmd_clone(args) -> None:
     files = sorted(PREPARED.glob("*.wav")) if PREPARED.exists() else []
+    if args.only:
+        files = [f for f in files if f.stem in args.only.split(",")]
     if not files:
-        sys.exit("先运行 prepare。")
+        sys.exit("没有可用的样本：先运行 prepare，或检查 --only 的样本名。")
     voices, texts = [], []
     for f in files:
         voices.append(f.read_bytes())
@@ -125,28 +149,33 @@ def cmd_clone(args) -> None:
         enhance_audio_quality=not args.no_enhance,
     )
     state = load_state()
-    state.update({"voice_id": voice.id, "title": title, "created": time.strftime("%Y-%m-%d %H:%M")})
+    state.setdefault("voices", {})[title] = voice.id
+    state.setdefault("default", title)
     save_state(state)
     print(f"已创建私有声音模型：{title}\nvoice_id = {voice.id}\n状态：{voice.state}")
 
 
-def find_voice_id(fa) -> str:
+def find_voice_id(fa, title: str | None = None) -> str:
     state = load_state()
-    if state.get("voice_id"):
-        return state["voice_id"]
+    title = title or state.get("default") or VOICE_TITLE
+    vid = state.get("voices", {}).get(title)
+    if vid:
+        return vid
     # 容器重建后 voice_state.json 可能丢了：按标题在自己的模型里找回来
-    page = fa.voices.list(self_only=True, title=VOICE_TITLE, page_size=10)
-    items = getattr(page, "items", None) or []
+    page = fa.voices.list(self_only=True, title=title, page_size=20)
+    items = [v for v in (getattr(page, "items", None) or []) if v.title == title]
     if not items:
-        sys.exit("还没有老颜的声音模型，先运行 prepare 和 clone。")
+        sys.exit(f"找不到声音模型“{title}”，先运行 prepare 和 clone。")
     vid = items[0].id
-    save_state({"voice_id": vid, "title": VOICE_TITLE})
+    state.setdefault("voices", {})[title] = vid
+    state.setdefault("default", title)
+    save_state(state)
     return vid
 
 
 def cmd_status(args) -> None:
     fa = client()
-    vid = find_voice_id(fa)
+    vid = find_voice_id(fa, args.voice)
     v = fa.voices.get(vid)
     print(f"{v.title}  id={v.id}  状态={v.state}  可见性={v.visibility}  语言={v.languages}")
 
@@ -216,7 +245,7 @@ def cmd_speak(args) -> None:
     from fishaudio.types import Prosody, TTSConfig
 
     fa = client()
-    vid = find_voice_id(fa)
+    vid = find_voice_id(fa, args.voice)
     name = args.name or script.stem
     work = OUTPUT / name
     parts = work / "parts"
@@ -287,12 +316,18 @@ def main() -> None:
     c = sub.add_parser("clone", help="在 Fish Audio 上创建老颜的私有声音模型")
     c.add_argument("--title", help=f"模型名，默认 {VOICE_TITLE}")
     c.add_argument("--no-enhance", action="store_true", help="不让服务端做音质增强")
+    c.add_argument("--only", help="只用这些样本（文件名不带扩展名，逗号分隔）")
 
-    sub.add_parser("status", help="查看声音模型状态")
+    tr = sub.add_parser("transcribe", help="给样本生成逐字稿")
+    tr.add_argument("--force", action="store_true")
+
+    st = sub.add_parser("status", help="查看声音模型状态")
+    st.add_argument("--voice", help="声音模型名，默认用第一个克隆的")
 
     s = sub.add_parser("speak", help="用老颜的声音念文稿")
     s.add_argument("script", help="文稿路径（.txt 或 .md）")
     s.add_argument("--name", help="输出文件夹名，默认用文稿文件名")
+    s.add_argument("--voice", help="声音模型名，默认用第一个克隆的")
     s.add_argument("--model", default=DEFAULT_MODEL, help="s2.1-pro（默认）/ s2-pro / s1")
     s.add_argument("--speed", type=float, default=1.0, help="语速 0.5–2.0")
     s.add_argument("--chunk", type=int, default=300, help="每段最多字数，默认 300")
@@ -302,7 +337,7 @@ def main() -> None:
     s.add_argument("--redo", help="只重做这些段，例如 3,7,12")
 
     args = ap.parse_args()
-    {"prepare": cmd_prepare, "clone": cmd_clone, "status": cmd_status, "speak": cmd_speak}[args.cmd](args)
+    {"prepare": cmd_prepare, "clone": cmd_clone, "transcribe": cmd_transcribe, "status": cmd_status, "speak": cmd_speak}[args.cmd](args)
 
 
 if __name__ == "__main__":
