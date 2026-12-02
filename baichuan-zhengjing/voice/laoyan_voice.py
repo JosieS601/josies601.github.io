@@ -1,0 +1,309 @@
+#!/usr/bin/env python3
+"""《白川政经》老颜声音克隆 + 文稿配音（Fish Audio）。
+
+子命令：
+  prepare  把 samples/ 里的原始录音整理成干净的单声道 WAV，并检查时长
+  clone    用整理好的样本在 Fish Audio 上建一个私有声音模型，记下 voice_id
+  speak    用老颜的声音念一篇文稿，分段合成后拼成一个完整音频
+  status   查看当前声音模型的状态
+
+API Key 从环境变量 FISH_API_KEY 读取；在云端会话里由网络代理注入，
+所以没有设置时会自动填一个占位值。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SAMPLES = HERE / "samples"
+PREPARED = SAMPLES / "prepared"
+OUTPUT = HERE / "output"
+STATE_FILE = HERE / "voice_state.json"
+PRON_FILE = HERE / "pronunciation.tsv"
+
+VOICE_TITLE = "白川政经-老颜"
+DEFAULT_MODEL = "s2.1-pro"
+AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".mp4", ".mov", ".webm"}
+
+
+# ---------- 通用 ----------
+
+def client():
+    try:
+        from fishaudio import FishAudio
+    except ImportError:
+        sys.exit("缺少 SDK：pip install fish-audio-sdk")
+    # 云端会话里真实 key 由代理注入，这里给 SDK 一个占位值让它能启动
+    key = os.environ.get("FISH_API_KEY") or "proxy-injected"
+    return FishAudio(api_key=key)
+
+
+def run(cmd: list[str]) -> str:
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit(f"命令失败：{' '.join(cmd)}\n{r.stderr[-2000:]}")
+    return r.stdout
+
+
+def duration(path: Path) -> float:
+    out = run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+               "-of", "default=nw=1:nk=1", str(path)])
+    return float(out.strip() or 0)
+
+
+def load_state() -> dict:
+    return json.loads(STATE_FILE.read_text("utf-8")) if STATE_FILE.exists() else {}
+
+
+def save_state(state: dict) -> None:
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=2), "utf-8")
+
+
+# ---------- prepare ----------
+
+def cmd_prepare(args) -> None:
+    if not shutil.which("ffmpeg"):
+        sys.exit("需要 ffmpeg")
+    raw = sorted(p for p in SAMPLES.iterdir() if p.is_file() and p.suffix.lower() in AUDIO_EXT)
+    if not raw:
+        sys.exit(f"samples/ 里没有音频。把老颜的录音放到 {SAMPLES} 再运行。")
+    PREPARED.mkdir(exist_ok=True)
+    total = 0.0
+    for src in raw:
+        dst = PREPARED / (src.stem + ".wav")
+        # 单声道 44.1k，去掉首尾静音，响度统一到 -16 LUFS（口播常用）
+        af = ("silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.2,"
+              "areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.2,areverse,"
+              "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vn", "-ac", "1", "-ar", "44100",
+             "-af", af, str(dst)])
+        d = duration(dst)
+        total += d
+        note = "  ⚠ 太短（<10 秒）" if d < 10 else ""
+        print(f"  {src.name} → prepared/{dst.name}  {d:.1f} 秒{note}")
+    print(f"合计 {total:.1f} 秒。", end="")
+    if total < 30:
+        print("建议至少 30 秒～1 分钟干净、无背景音乐、只有老颜一个人说话的录音。")
+    elif total > 600:
+        print("超过 10 分钟，克隆时只会用前面的几个文件，挑最干净的就够。")
+    else:
+        print("时长合适，可以运行 clone。")
+    print("如果有对应的逐字稿，把它存成同名 .txt 放在 samples/ 里（例如 a.wav ↔ a.txt），克隆会更准。")
+
+
+# ---------- clone ----------
+
+def cmd_clone(args) -> None:
+    files = sorted(PREPARED.glob("*.wav")) if PREPARED.exists() else []
+    if not files:
+        sys.exit("先运行 prepare。")
+    voices, texts = [], []
+    for f in files:
+        voices.append(f.read_bytes())
+        t = SAMPLES / (f.stem + ".txt")
+        texts.append(t.read_text("utf-8").strip() if t.exists() else "")
+    use_texts = all(texts)
+    if any(texts) and not use_texts:
+        print("⚠ 只有部分样本有逐字稿；为避免错位，这次不上传逐字稿。")
+
+    fa = client()
+    title = args.title or VOICE_TITLE
+    voice = fa.voices.create(
+        title=title,
+        voices=voices,
+        texts=texts if use_texts else None,
+        description="《白川政经》长视频旁白用声音，仅供本频道使用",
+        visibility="private",
+        enhance_audio_quality=not args.no_enhance,
+    )
+    state = load_state()
+    state.update({"voice_id": voice.id, "title": title, "created": time.strftime("%Y-%m-%d %H:%M")})
+    save_state(state)
+    print(f"已创建私有声音模型：{title}\nvoice_id = {voice.id}\n状态：{voice.state}")
+
+
+def find_voice_id(fa) -> str:
+    state = load_state()
+    if state.get("voice_id"):
+        return state["voice_id"]
+    # 容器重建后 voice_state.json 可能丢了：按标题在自己的模型里找回来
+    page = fa.voices.list(self_only=True, title=VOICE_TITLE, page_size=10)
+    items = getattr(page, "items", None) or []
+    if not items:
+        sys.exit("还没有老颜的声音模型，先运行 prepare 和 clone。")
+    vid = items[0].id
+    save_state({"voice_id": vid, "title": VOICE_TITLE})
+    return vid
+
+
+def cmd_status(args) -> None:
+    fa = client()
+    vid = find_voice_id(fa)
+    v = fa.voices.get(vid)
+    print(f"{v.title}  id={v.id}  状态={v.state}  可见性={v.visibility}  语言={v.languages}")
+
+
+# ---------- speak ----------
+
+def clean_script(raw: str) -> str:
+    """去掉 Markdown 记号、方括号里的导演备注，保留正文。"""
+    lines = []
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith(("<!--", "---", "```")):
+            lines.append("")
+            continue
+        s = re.sub(r"^#{1,6}\s*", "", s)           # 标题
+        s = re.sub(r"^[-*>]\s+", "", s)             # 列表/引用
+        s = re.sub(r"[【\[]([^】\]]*)[】\]]", "", s)  # 【画面：…】 [B-roll] 之类的备注
+        s = re.sub(r"[*_`]", "", s)
+        lines.append(s)
+    text = "\n".join(lines)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def apply_pronunciation(text: str) -> str:
+    """pronunciation.tsv：每行「原文<TAB>念法」，用来纠正多音字、缩写、数字读法。"""
+    if not PRON_FILE.exists():
+        return text
+    for line in PRON_FILE.read_text("utf-8").splitlines():
+        if not line.strip() or line.startswith("#") or "\t" not in line:
+            continue
+        src, dst = line.split("\t", 1)
+        text = text.replace(src, dst)
+    return text
+
+
+def split_chunks(text: str, limit: int) -> list[str]:
+    """按段落、再按句号切块，每块不超过 limit 字，保证不在句子中间断开。"""
+    chunks: list[str] = []
+    for para in [p.strip() for p in text.split("\n\n") if p.strip()]:
+        para = para.replace("\n", "")
+        sentences = re.findall(r"[^。！？!?；;]+[。！？!?；;”」』]*", para) or [para]
+        buf = ""
+        for s in sentences:
+            if len(buf) + len(s) > limit and buf:
+                chunks.append(buf)
+                buf = ""
+            while len(s) > limit:  # 超长单句：退而按逗号切
+                cut = max(s.rfind("，", 0, limit), s.rfind(",", 0, limit))
+                cut = cut + 1 if cut > 0 else limit
+                chunks.append(s[:cut])
+                s = s[cut:]
+            buf += s
+        if buf:
+            chunks.append(buf)
+    return chunks
+
+
+def cmd_speak(args) -> None:
+    script = Path(args.script).resolve()
+    if not script.exists():
+        sys.exit(f"找不到文稿：{script}")
+    text = apply_pronunciation(clean_script(script.read_text("utf-8")))
+    chunks = split_chunks(text, args.chunk)
+    if not chunks:
+        sys.exit("文稿是空的。")
+
+    from fishaudio.types import Prosody, TTSConfig
+
+    fa = client()
+    vid = find_voice_id(fa)
+    name = args.name or script.stem
+    work = OUTPUT / name
+    parts = work / "parts"
+    parts.mkdir(parents=True, exist_ok=True)
+    (work / "chunks.txt").write_text(
+        "\n".join(f"{i+1:03d}\t{c}" for i, c in enumerate(chunks)), "utf-8")
+
+    config = TTSConfig(
+        format="wav",
+        sample_rate=44100,
+        normalize=True,
+        latency="normal",
+        prosody=Prosody(speed=args.speed, volume=0.0),
+        temperature=args.temperature,
+        top_p=args.top_p,
+    )
+    total_chars = sum(len(c) for c in chunks)
+    print(f"文稿 {total_chars} 字，分成 {len(chunks)} 段，模型 {args.model}，语速 {args.speed}")
+
+    only = set(int(x) for x in args.redo.split(",")) if args.redo else None
+    for i, chunk in enumerate(chunks, 1):
+        out = parts / f"{i:03d}.wav"
+        if out.exists() and not (only and i in only):
+            continue
+        for attempt in range(4):
+            try:
+                audio = fa.tts.convert(text=chunk, reference_id=vid, config=config, model=args.model)
+                out.write_bytes(audio)
+                break
+            except Exception as e:  # 网络或限流：退避重试
+                if attempt == 3:
+                    sys.exit(f"第 {i} 段失败：{e}\n已完成的段落会保留，修好后重跑同一条命令会接着做。")
+                wait = 2 ** (attempt + 1)
+                print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
+                time.sleep(wait)
+        print(f"  [{i}/{len(chunks)}] {duration(out):5.1f} 秒  {chunk[:24]}…")
+
+    # 段与段之间插一小段静音，再拼接、统一响度
+    gap = work / "gap.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+         f"anullsrc=r=44100:cl=mono", "-t", str(args.gap), str(gap)])
+    lst = work / "concat.txt"
+    with lst.open("w", encoding="utf-8") as f:
+        for i in range(1, len(chunks) + 1):
+            p = parts / f"{i:03d}.wav"
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-ac", "1", "-ar", "44100",
+                 str(p.with_suffix(".n.wav"))])
+            f.write(f"file '{p.with_suffix('.n.wav')}'\nfile '{gap}'\n")
+    final_wav = work / f"{name}_老颜.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
+         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(final_wav)])
+    final_mp3 = final_wav.with_suffix(".mp3")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
+    for p in parts.glob("*.n.wav"):
+        p.unlink()
+    print(f"\n完成：{final_wav}\n      {final_mp3}\n总时长 {duration(final_wav)/60:.1f} 分钟")
+    print(f"某段念得不好：查 {work/'chunks.txt'} 里的编号，然后加 --redo 3,7 重新合成那几段。")
+
+
+# ---------- main ----------
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="《白川政经》老颜声音克隆与配音")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    sub.add_parser("prepare", help="整理 samples/ 里的录音")
+
+    c = sub.add_parser("clone", help="在 Fish Audio 上创建老颜的私有声音模型")
+    c.add_argument("--title", help=f"模型名，默认 {VOICE_TITLE}")
+    c.add_argument("--no-enhance", action="store_true", help="不让服务端做音质增强")
+
+    sub.add_parser("status", help="查看声音模型状态")
+
+    s = sub.add_parser("speak", help="用老颜的声音念文稿")
+    s.add_argument("script", help="文稿路径（.txt 或 .md）")
+    s.add_argument("--name", help="输出文件夹名，默认用文稿文件名")
+    s.add_argument("--model", default=DEFAULT_MODEL, help="s2.1-pro（默认）/ s2-pro / s1")
+    s.add_argument("--speed", type=float, default=1.0, help="语速 0.5–2.0")
+    s.add_argument("--chunk", type=int, default=300, help="每段最多字数，默认 300")
+    s.add_argument("--gap", type=float, default=0.35, help="段间停顿秒数")
+    s.add_argument("--temperature", type=float, default=0.7)
+    s.add_argument("--top-p", dest="top_p", type=float, default=0.7)
+    s.add_argument("--redo", help="只重做这些段，例如 3,7,12")
+
+    args = ap.parse_args()
+    {"prepare": cmd_prepare, "clone": cmd_clone, "status": cmd_status, "speak": cmd_speak}[args.cmd](args)
+
+
+if __name__ == "__main__":
+    main()

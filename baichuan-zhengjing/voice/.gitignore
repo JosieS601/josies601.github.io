@@ -1,0 +1,16 @@
+# 这个仓库是公开的 GitHub Pages 网站：老颜的录音和生成的音频绝不能提交
+samples/*
+!samples/.gitkeep
+!samples/README.md
+output/*
+!output/.gitkeep
+voice_state.json
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.opus
+*.aac
+*.mp4
+*.mov
