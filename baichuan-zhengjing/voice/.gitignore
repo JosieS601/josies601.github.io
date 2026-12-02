@@ -14,3 +14,4 @@ voice_state.json
 *.aac
 *.mp4
 *.mov
+__pycache__/
