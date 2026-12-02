@@ -338,14 +338,15 @@ def cmd_speak(args) -> None:
                     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
                          "anullsrc=r=44100:cl=mono", "-t", k, str(silences[k])])
                 f.write(f"file '{silences[k]}'\n")
-    final_wav = work / f"{name}_老颜.wav"
+    final_wav = work / (f"{name}.wav" if args.wav_only else f"{name}_老颜.wav")
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
          "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(final_wav)])
     final_mp3 = final_wav.with_suffix(".mp3")
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
+    if not args.wav_only:
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
     for p in list(parts.glob("*.n.wav")) + list(silences.values()):
         p.unlink()
-    print(f"\n完成：{final_wav}\n      {final_mp3}\n总时长 {duration(final_wav)/60:.1f} 分钟")
+    print(f"\n完成：{final_wav}" + ("" if args.wav_only else f"\n      {final_mp3}") + f"\n总时长 {duration(final_wav)/60:.1f} 分钟")
     print(f"某段念得不好：查 {work/'chunks.txt'} 里的编号，然后加 --redo 3,7 重新合成那几段。")
 
 
@@ -379,6 +380,7 @@ def main() -> None:
     s.add_argument("--temperature", type=float, default=0.7)
     s.add_argument("--top-p", dest="top_p", type=float, default=0.7)
     s.add_argument("--redo", help="只重做这些段，例如 3,7,12")
+    s.add_argument("--wav-only", action="store_true", help="只出 WAV，文件名就是 --name，不加“_老颜”")
 
     args = ap.parse_args()
     {"prepare": cmd_prepare, "clone": cmd_clone, "transcribe": cmd_transcribe, "status": cmd_status, "speak": cmd_speak}[args.cmd](args)
