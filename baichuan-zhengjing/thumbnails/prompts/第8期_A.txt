@@ -1,10 +1,17 @@
-Image 1 is a real press photo of the main subject. Image 2 is the reference YouTube thumbnail.
+Image 1 is a real press photo of the main subject. Image 2 is the reference YouTube thumbnail ("A CENTURY OF COUPS").
 
-Recreate image 2 almost exactly: same aged off-white paper background, same layout and proportions, same typewritten document with red highlight, same red hand-drawn circle and red arrow, same black rough brush-stroke banner, same textures. Only these changes:
-1. Replace the large color portrait on the right (John F. Kennedy) with the man from image 1, in the same position and size, in full color. Use his real photo: keep his face, skin tone, hair, waving hand, dark suit and dark red tie EXACTLY as photographed — natural, bright, sharp, correctly exposed colors, like a high-resolution news photo. Do not repaint, darken, yellow or stylize his face. Cut him out of the red background.
-2. The black-and-white portrait of the bearded man on the far left, the mugshot photo, and the small portrait with the American flag become empty placeholders: faceless grey blank head-and-shoulders silhouettes, black-and-white, same frames and positions. Replace the American flag with the flag of the People's Republic of China. Under the mugshot placeholder write 「陈吉宁」 in small text instead of the police board.
-3. Keep the circled object (the bullet) area but replace the bullet with a small red Communist Party membership card or a sealed document envelope, still circled in red, with the label 「立案审查」 instead of "CE 399".
-4. Replace the typewritten English paragraph with this Simplified Chinese text in a retro typewriter-style Chinese font: 「中共中央政治局委员、上海市委书记陈吉宁涉嫌严重违纪违法，目前正接受中央纪委国家监委审查调查。」 Highlight 「涉嫌严重违纪违法」 with the same red highlight bar.
-5. Replace the headline "COVER-UP?" with 「大清洗？」 on the same black brush-stroke banner, in the same style of font: a bold, slightly distressed retro typewriter/stencil look, white. Characters must be correct and crisp.
-6. Add a small red rectangular label with white text 「白川政经」 in the top-left corner, fully inside the frame.
-Remove the video duration badge. The result should look like the original designer's thumbnail, not AI art.
+Recreate image 2 as closely as possible: same torn, folded old-paper collage background, same row of black-and-white cut-out portraits on both sides with thick red hand-drawn X marks, same central figure in front, same rough-edged banner box behind the headline. Changes:
+1. Replace the American flag with the flag of the People's Republic of China (red field, yellow stars), torn and printed on old paper in the same way.
+2. Replace the bearded man in the center with the man from image 1 (cut out of his red background, chest-up, keep his waving hand), in full color, same size and position.
+3. The black-and-white portraits on the left and right become faceless blank grey head-and-shoulders silhouettes (empty placeholders, no real faces), each crossed out with the same thick red hand-drawn X marks.
+4. The rough-edged banner box keeps the same shape and position but is deep navy blue like the original, with the headline in white in two centered lines: line 1 「决战二十一大」; line 2 「习近平的钢铁雄心」 where 「钢铁雄心」 is red-orange (#FF3B2F) for emphasis. Make the box wide enough for line 2.
+
+TYPOGRAPHY (very important):
+- The headline letters must be perfectly clean, flat, solid color fills with razor-sharp edges. Absolutely NO grain, noise, speckles, distressing, scratches, halftone or texture inside or on the letters. Texture is allowed only in the background, never on the headline.
+- Font: a clean, heavy, bold Chinese gothic (hei) typeface with a subtle vintage / mid-century modern feel, matching the clean bold English sans-serif of the reference. Even stroke weight, crisp corners. Every Chinese character must be correct.
+- Headline text is exactly two lines, nothing else:
+  Line 1: 「决战二十一大」
+  Line 2: 「习近平的钢铁雄心」
+  Do not add any other words, labels, logos or channel tags anywhere in the image.
+
+GENERAL: Remove the video duration badge. Square corners, no rounded corners, no white border. The man from image 1 must stay in full natural color, bright, sharp and correctly exposed exactly like his photo; do not darken or yellow his skin. It should look like the original designer's thumbnail, not AI art.

@@ -13,7 +13,7 @@ from PIL import Image
 ap = argparse.ArgumentParser()
 ap.add_argument("prompt"); ap.add_argument("out"); ap.add_argument("images", nargs="+")
 ap.add_argument("--model", default="gpt-image-2")
-ap.add_argument("--size", default="1280x720")  # 16:9，宽高须为 16 的倍数；调试阶段用 720p 省用量
+ap.add_argument("--size", default="1280x720")  # 16:9 且宽高为 16 的倍数时的最小尺寸（模型有最低像素限制）
 ap.add_argument("--quality", default="high")
 ap.add_argument("--n", type=int, default=1)
 ap.add_argument("--fidelity", default="", help="input_fidelity：high 尽量保留输入照片的人脸")
@@ -42,6 +42,6 @@ for i, item in enumerate(d["data"], 1):
     im = Image.open(raw).convert("RGB"); w, h = im.size; nh = round(w * 9 / 16)
     if abs(h - nh) > 2:  # 不是 16:9 才裁
         top = (h - nh) // 2; im = im.crop((0, top, w, top + nh))
-    im.save(p); im.resize((1280, 720), Image.LANCZOS).save(p.with_name(p.stem + "_1280.png"))
+    im.save(p)
     raw.unlink(); print("saved", p, im.size)
 print("usage", json.dumps(d.get("usage", {})))
