@@ -1,0 +1,82 @@
+<!-- 分镜 B：情报档案 + 地图圈注（借 telemetry-hud 的角框和读数、north-korea-locked-down 的地图推近和红圈标签） -->
+<template>
+  <style>
+    @font-face { font-family: "NSC"; font-weight: 900; src: url("assets/fonts/noto-sans-sc-chinese-simplified-900-normal.woff2") format("woff2"); }
+    @font-face { font-family: "NSC"; font-weight: 400; src: url("assets/fonts/noto-sans-sc-chinese-simplified-400-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0d11; font-family: "JetBrains Mono", "NSC", monospace; color: #c9d3dd; }
+    #b-grid { position: absolute; inset: 0; opacity: 0.5;
+      background-image: linear-gradient(rgb(120 140 160 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(120 140 160 / 8%) 1px, transparent 1px);
+      background-size: 60px 60px; }
+    #b-camera { position: absolute; inset: 0; transform-origin: 1134px 648px; }
+    #b-map { position: absolute; left: 120px; top: 40px; width: 1180px; }
+    #b-ring { position: absolute; left: 1062px; top: 588px; width: 150px; height: 120px; overflow: visible; }
+    #b-ring path { fill: none; stroke: #fe351e; stroke-width: 7; stroke-linecap: round; stroke-dasharray: 520; stroke-dashoffset: 520; }
+    #b-dot { position: absolute; left: 1126px; top: 640px; width: 16px; height: 16px; border-radius: 50%; background: #fe351e; box-shadow: 0 0 0 6px rgb(254 53 30 / 25%); }
+    #b-pin { position: absolute; left: 1000px; top: 470px; padding: 10px 22px 14px; background: #fe351e; color: #fff; font-family: "NSC"; font-weight: 900; font-size: 50px; letter-spacing: 6px; transform-origin: 50% 100%; }
+    #b-pin small { display: block; font-family: "JetBrains Mono"; font-weight: 400; font-size: 17px; letter-spacing: 1px; opacity: 0.9; }
+    #b-beijing { position: absolute; left: 1003px; top: 418px; width: 10px; height: 10px; background: #c9d3dd; }
+    #b-beijing-l { position: absolute; left: 930px; top: 388px; font-family: "NSC"; font-size: 22px; letter-spacing: 3px; color: #8da0b3; }
+    #b-panel { position: absolute; left: 1380px; top: 120px; width: 440px; }
+    #b-photo-wrap { position: relative; width: 420px; height: 450px; }
+    #b-photo { width: 420px; height: 450px; display: block; filter: none; opacity: 0.92; }
+    .b-br { position: absolute; width: 40px; height: 40px; border-color: #fe351e; border-style: solid; border-width: 0; }
+    #b-br1 { left: -12px; top: -12px; border-left-width: 4px; border-top-width: 4px; }
+    #b-br2 { right: -12px; top: -12px; border-right-width: 4px; border-top-width: 4px; }
+    #b-br3 { left: -12px; bottom: -12px; border-left-width: 4px; border-bottom-width: 4px; }
+    #b-br4 { right: -12px; bottom: -12px; border-right-width: 4px; border-bottom-width: 4px; }
+    #b-scan { position: absolute; left: 0; top: 0; width: 420px; height: 3px; background: rgb(254 53 30 / 80%); box-shadow: 0 0 14px rgb(254 53 30 / 70%); }
+    #b-rows { margin-top: 34px; }
+    .b-row { display: flex; gap: 20px; font-size: 30px; line-height: 1.75; border-bottom: 1px solid rgb(140 160 180 / 18%); }
+    .b-row .k { width: 110px; color: #6f8193; letter-spacing: 2px; }
+    .b-row .v { font-family: "NSC"; font-weight: 900; color: #eef2f5; letter-spacing: 2px; }
+    .b-row .v.red { color: #fe351e; }
+    #b-file { position: absolute; left: 70px; top: 52px; font-size: 20px; letter-spacing: 3px; color: #8da0b3; }
+    #b-file b { color: #fe351e; font-weight: 400; }
+    #b-title { position: absolute; left: 70px; top: 880px; font-family: "NSC"; font-weight: 900; font-size: 78px; letter-spacing: 6px; color: #eef2f5; }
+    #b-title span { color: #fe351e; }
+    #b-titlesub { position: absolute; left: 74px; top: 984px; font-size: 20px; letter-spacing: 4px; color: #6f8193; }
+  </style>
+  <div id="root" data-composition-id="sb-dossier" data-width="1920" data-height="1080">
+    <div id="b-grid"></div>
+    <div id="b-camera">
+      <img id="b-map" src="assets/img/b_map_dark.png" alt="" />
+      <div id="b-beijing"></div>
+      <div id="b-beijing-l" data-layout-ignore>北京</div>
+      <svg id="b-ring" viewBox="0 0 150 120"><path d="M 20 70 C 8 30 50 8 86 10 C 130 12 148 44 138 74 C 126 108 70 118 40 100 C 20 88 14 72 30 50" /></svg>
+      <div id="b-dot"></div>
+      <div id="b-pin">上海<small data-layout-ignore>31.23°N 121.47°E</small></div>
+    </div>
+    <div id="b-file" data-layout-ignore>FILE <b>08-01</b> / 政治局委员 / 地方要职</div>
+    <div id="b-panel">
+      <div id="b-photo-wrap">
+        <img id="b-photo" src="assets/img/b_chen_face.png" alt="陈吉宁" />
+        <div id="b-scan"></div>
+        <div id="b-br1" class="b-br"></div><div id="b-br2" class="b-br"></div><div id="b-br3" class="b-br"></div><div id="b-br4" class="b-br"></div>
+      </div>
+      <div id="b-rows">
+        <div class="b-row" id="b-r1"><span class="k">对象</span><span class="v">陈吉宁</span></div>
+        <div class="b-row" id="b-r2"><span class="k">职务</span><span class="v">上海市委书记</span></div>
+        <div class="b-row" id="b-r3"><span class="k">席位</span><span class="v red">政治局 24 席之一</span></div>
+        <div class="b-row" id="b-r4"><span class="k">状态</span><span class="v">观察中</span></div>
+      </div>
+    </div>
+    <div id="b-title">他坐的，是一张<span>什么样的桌子</span>？</div>
+    <div id="b-titlesub" data-layout-ignore>CH.01 · THE REAL BOARD OF CHINA</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 5 }, 0);
+    tl.fromTo("#b-camera", { scale: 1 }, { scale: 1.12, duration: 5, ease: "power1.inOut" }, 0);
+    tl.fromTo("#b-file", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "steps(6)" }, 0.1);
+    tl.fromTo("#b-dot", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 0.6);
+    tl.to("#b-ring path", { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 0.8);
+    tl.fromTo("#b-pin", { opacity: 0, scale: 0.7, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 1.2);
+    tl.fromTo("#b-photo-wrap", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "steps(4)" }, 1.0);
+    tl.fromTo(".b-br", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.05, ease: "power3.out" }, 1.1);
+    tl.fromTo("#b-scan", { y: 0 }, { y: 447, duration: 1.2, ease: "none" }, 1.2);
+    tl.fromTo(".b-row", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.25, stagger: 0.15, ease: "power2.out" }, 1.6);
+    tl.fromTo("#b-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.4);
+    tl.fromTo("#b-titlesub", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.7);
+    window.__timelines["sb-dossier"] = tl;
+  </script>
+</template>
