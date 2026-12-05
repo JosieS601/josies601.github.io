@@ -11,7 +11,8 @@
 3. 封面风格：复刻用户给的参考博主封面（Deep State 九宫格、Century of Coups 拼贴、JFK 档案等），只换配色和人物；主角彩色、配角黑白；主角用用户提供的照片，没有照片的位置放空白剪影。
 4. 标题由我用字体文件排版，不让 OpenAI 画字；字必须干净，字里不能有噪点或做旧纹理。第 8 期定稿用思源黑体 Black 加粗描边；三极字海宋 GBK（用户的字体）是备选。
 5. 暂时不加“白川政经”红底白字频道标，等主图风格定下来再单独设计。
-6. 调试阶段出图用最小尺寸 1280x720（模型下限）；定稿用 `thumbnails/finish/` 轻降噪（保留质感）并输出 2160P。
+6. 样品图一律用 1280x720（模型下限）；用户定稿后给**真 4K**（3840x2160）：让 OpenAI 按大尺寸重新生成，再排标题、轻降噪，不能只是把 720P 放大。生成的图和样品可能有差异（构图、配角的脸），要和用户确认。
+8. 视频参考片段放在私有仓库 `JosieS601/baichuan-video-refs`（不放公开仓库），分析结论写在那边的 `NOTES.md`。
 7. 默认配音：Fish Audio 声音“白川政经-老颜-1120”，只出 WAV。
 
 工具：`.claude/skills/laoyan-voice/`（配音）、`baichuan-zhengjing/thumbnails/`（封面：`STYLE_GUIDE.md` 风格库与流程，`openai_gen.py` 生图，`finish/title.js` 排标题，`finish/finish.py` 降噪+2160P）。
