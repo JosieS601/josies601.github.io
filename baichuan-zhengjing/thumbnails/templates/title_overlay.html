@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<!-- 在 OpenAI 生成的无字底图上排标题。参数从 URL 读：?bg=...&layout=A|B&font=... -->
+<style>
+@import url('../node_modules/@fontsource/noto-serif-sc/900.css');
+@font-face{font-family:'TitleFont';src:url(var(--f))}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1280px;height:720px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;width:1280px;height:720px}
+.t{position:absolute;color:#fff;line-height:1.08;white-space:nowrap;
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.hl{color:var(--hl)}
+/* A：黑色毛边框内，两行居中 */
+.A{left:130px;width:1020px;top:478px;height:214px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.A .l1{font-size:92px;letter-spacing:6px}
+.A .l2{font-size:92px;letter-spacing:2px}
+/* B：底部左对齐两行，红色下划线 */
+.B{left:80px;top:438px}
+.B .l1{font-size:104px;letter-spacing:4px}
+.B .l2{font-size:104px;letter-spacing:2px}
+.B .u{display:inline-block;position:relative}
+.B .u svg{position:absolute;left:-6px;right:-6px;bottom:-26px;width:calc(100% + 12px);height:30px}
+</style></head><body>
+<img id="bg">
+<div id="t" class="t"></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('bg').src=q.get('bg');
+const fam=q.get('font')?'TitleFont':"'Noto Serif SC'";
+if(q.get('font')){const ff=new FontFace('TitleFont',`url(${q.get('font')})`);document.fonts.add(ff);ff.load();}
+const t=document.getElementById('t'); const lay=q.get('layout');
+t.classList.add(lay); t.style.fontFamily=fam; t.style.fontWeight=q.get('font')?'normal':'900';
+t.style.setProperty('--hl', q.get('hl')||'#FFD21F');
+const l1=q.get('l1'), l2a=q.get('l2a'), l2b=q.get('l2b');
+const under=`<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M4 18 C120 8 280 10 396 14" stroke="#E3201B" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
+t.innerHTML=`<div class="l1">${l1}</div><div class="l2">${l2a}<span class="hl ${lay==='B'?'u':''}">${l2b}${lay==='B'?under:''}</span></div>`;
+</script></body></html>

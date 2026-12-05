@@ -3,3 +3,7 @@ assets/
 out/
 *.png
 *.jpg
+*.ttf
+*.otf
+*.ttc
+fonts/

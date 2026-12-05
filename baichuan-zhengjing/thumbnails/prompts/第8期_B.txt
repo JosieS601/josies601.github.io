@@ -4,14 +4,8 @@ Recreate image 2 as closely as possible: same dark black-and-dark-red textured b
 1. Replace the bearded man in the large frame on the left with the man from image 1 (cut out of his red background, chest-up, keep his waving hand), in full color.
 2. The grid of small cards stays: all cards are faceless white blank silhouettes in black-and-white like in image 2. Replace the JFK photo with the same faceless blank silhouette, keep the red circle around it and add a red hand-drawn X on it. Add red X marks on three more cards. Keep the two question marks.
 3. Make the left frame and the card grid slightly smaller and higher than in image 2, so the bottom ~35% of the image is free for a two-line headline.
-4. Headline at the bottom, left-aligned under the left frame, in two lines: line 1 「决战二十一大」 in white; line 2 「习近平的钢铁雄心」 where 「习近平的」 is white and 「钢铁雄心」 is red (#E3201B), with one clean red hand-drawn underline under 「钢铁雄心」. Line 2 may be slightly smaller than line 1 so both lines fit inside the image with margin.
+4. Leave the bottom ~35% of the image as clean dark textured background with NO text at all (a headline will be added later in post-production).
 
-TYPOGRAPHY (very important):
-- The headline letters must be perfectly clean, flat, solid color fills with razor-sharp edges. Absolutely NO grain, noise, speckles, distressing, scratches, halftone or texture inside or on the letters. Texture is allowed only in the background, never on the headline.
-- Font: a clean, heavy, bold Chinese gothic (hei) typeface with a subtle vintage / mid-century modern feel, matching the clean bold English sans-serif of the reference. Even stroke weight, crisp corners. Every Chinese character must be correct.
-- Headline text is exactly two lines, nothing else:
-  Line 1: 「决战二十一大」
-  Line 2: 「习近平的钢铁雄心」
-  Do not add any other words, labels, logos or channel tags anywhere in the image.
+TEXT: The image must contain NO text, letters, numbers, labels, logos or channel tags anywhere.
 
 GENERAL: Remove the video duration badge. Square corners, no rounded corners, no white border. The man from image 1 must stay in full natural color, bright, sharp and correctly exposed exactly like his photo; do not darken or yellow his skin. It should look like the original designer's thumbnail, not AI art.

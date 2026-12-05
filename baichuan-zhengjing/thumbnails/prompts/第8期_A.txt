@@ -4,14 +4,8 @@ Recreate image 2 as closely as possible: same torn, folded old-paper collage bac
 1. Replace the American flag with the flag of the People's Republic of China (red field, yellow stars), torn and printed on old paper in the same way.
 2. Replace the bearded man in the center with the man from image 1 (cut out of his red background, chest-up, keep his waving hand), in full color, same size and position.
 3. The black-and-white portraits on the left and right become faceless blank grey head-and-shoulders silhouettes (empty placeholders, no real faces), each crossed out with the same thick red hand-drawn X marks.
-4. The rough-edged banner box keeps the same shape and position but is deep navy blue like the original, with the headline in white in two centered lines: line 1 「决战二十一大」; line 2 「习近平的钢铁雄心」 where 「钢铁雄心」 is red-orange (#FF3B2F) for emphasis. Make the box wide enough for line 2.
+4. The rough-edged banner box keeps the same shape and position as in image 2 but is made wider (about 60% of the image width) and is near-black charcoal (#141414) with the same torn, rough brush edges. Leave the banner box COMPLETELY EMPTY: no text, no letters (a headline will be added later in post-production).
 
-TYPOGRAPHY (very important):
-- The headline letters must be perfectly clean, flat, solid color fills with razor-sharp edges. Absolutely NO grain, noise, speckles, distressing, scratches, halftone or texture inside or on the letters. Texture is allowed only in the background, never on the headline.
-- Font: a clean, heavy, bold Chinese gothic (hei) typeface with a subtle vintage / mid-century modern feel, matching the clean bold English sans-serif of the reference. Even stroke weight, crisp corners. Every Chinese character must be correct.
-- Headline text is exactly two lines, nothing else:
-  Line 1: 「决战二十一大」
-  Line 2: 「习近平的钢铁雄心」
-  Do not add any other words, labels, logos or channel tags anywhere in the image.
+TEXT: The image must contain NO text, letters, numbers, labels, logos or channel tags anywhere.
 
 GENERAL: Remove the video duration badge. Square corners, no rounded corners, no white border. The man from image 1 must stay in full natural color, bright, sharp and correctly exposed exactly like his photo; do not darken or yellow his skin. It should look like the original designer's thumbnail, not AI art.
