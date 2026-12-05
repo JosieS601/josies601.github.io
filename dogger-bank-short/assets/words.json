@@ -1,0 +1,966 @@
+{
+ "duration": 43.80920833333333,
+ "sentences": [
+  {
+   "text": "In 1904, the Russian navy opened fire on...",
+   "start": 0.25,
+   "end": 3.249,
+   "pauses_found": 1,
+   "breaks": 1
+  },
+  {
+   "text": "a fishing fleet.",
+   "start": 3.469,
+   "end": 4.333,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "The night of October twenty-first.",
+   "start": 4.753,
+   "end": 6.353,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "The North Sea.",
+   "start": 6.573,
+   "end": 7.293,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "Russia's Baltic Fleet is sailing around the world to fight Japan, and the sailors are terrified.",
+   "start": 7.513,
+   "end": 12.645,
+   "pauses_found": 2,
+   "breaks": 1
+  },
+  {
+   "text": "Rumors say Japanese torpedo boats are hiding in the dark.",
+   "start": 12.865,
+   "end": 16.281,
+   "pauses_found": 2,
+   "breaks": 0
+  },
+  {
+   "text": "Near the Dogger Bank, they spot small lights.",
+   "start": 16.701,
+   "end": 18.865,
+   "pauses_found": 1,
+   "breaks": 1
+  },
+  {
+   "text": "Trawlers from Hull, nets down, unable to run.",
+   "start": 19.085,
+   "end": 21.753,
+   "pauses_found": 1,
+   "breaks": 2
+  },
+  {
+   "text": "Searchlights.",
+   "start": 22.173,
+   "end": 22.887,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "Then gunfire.",
+   "start": 23.107,
+   "end": 23.934,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "The trawler Crane sinks.",
+   "start": 24.354,
+   "end": 25.523,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "Two fishermen are killed.",
+   "start": 25.743,
+   "end": 26.919,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "In the chaos, Russian ships even hit each other.",
+   "start": 27.139,
+   "end": 29.602,
+   "pauses_found": 1,
+   "breaks": 1
+  },
+  {
+   "text": "The fleet sails on without stopping.",
+   "start": 30.022,
+   "end": 31.579,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "Britain is furious, and war looks close.",
+   "start": 31.799,
+   "end": 33.803,
+   "pauses_found": 0,
+   "breaks": 1
+  },
+  {
+   "text": "Instead, an international inquiry in Paris settles it.",
+   "start": 34.223,
+   "end": 36.943,
+   "pauses_found": 1,
+   "breaks": 1
+  },
+  {
+   "text": "Russia pays sixty-six thousand pounds.",
+   "start": 37.163,
+   "end": 39.272,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "And the fleet?",
+   "start": 39.692,
+   "end": 40.387,
+   "pauses_found": 0,
+   "breaks": 0
+  },
+  {
+   "text": "Seven months later, Japan destroys it at Tsushima.",
+   "start": 40.607,
+   "end": 43.389,
+   "pauses_found": 1,
+   "breaks": 1
+  }
+ ],
+ "words": [
+  {
+   "id": "w0",
+   "text": "In",
+   "start": 0.25,
+   "end": 0.387,
+   "para": 0
+  },
+  {
+   "id": "w1",
+   "text": "1904,",
+   "start": 0.387,
+   "end": 1.16,
+   "para": 0
+  },
+  {
+   "id": "w2",
+   "text": "the",
+   "start": 1.45,
+   "end": 1.574,
+   "para": 0
+  },
+  {
+   "id": "w3",
+   "text": "Russian",
+   "start": 1.574,
+   "end": 1.946,
+   "para": 0
+  },
+  {
+   "id": "w4",
+   "text": "navy",
+   "start": 1.946,
+   "end": 2.319,
+   "para": 0
+  },
+  {
+   "id": "w5",
+   "text": "opened",
+   "start": 2.319,
+   "end": 2.753,
+   "para": 0
+  },
+  {
+   "id": "w6",
+   "text": "fire",
+   "start": 2.753,
+   "end": 3.063,
+   "para": 0
+  },
+  {
+   "id": "w7",
+   "text": "on...",
+   "start": 3.063,
+   "end": 3.249,
+   "para": 0
+  },
+  {
+   "id": "w8",
+   "text": "a",
+   "start": 3.469,
+   "end": 3.642,
+   "para": 0
+  },
+  {
+   "id": "w9",
+   "text": "fishing",
+   "start": 3.642,
+   "end": 3.988,
+   "para": 0
+  },
+  {
+   "id": "w10",
+   "text": "fleet.",
+   "start": 3.988,
+   "end": 4.333,
+   "para": 0
+  },
+  {
+   "id": "w11",
+   "text": "The",
+   "start": 4.753,
+   "end": 4.856,
+   "para": 1
+  },
+  {
+   "id": "w12",
+   "text": "night",
+   "start": 4.856,
+   "end": 5.114,
+   "para": 1
+  },
+  {
+   "id": "w13",
+   "text": "of",
+   "start": 5.114,
+   "end": 5.218,
+   "para": 1
+  },
+  {
+   "id": "w14",
+   "text": "October",
+   "start": 5.218,
+   "end": 5.682,
+   "para": 1
+  },
+  {
+   "id": "w15",
+   "text": "twenty-first.",
+   "start": 5.682,
+   "end": 6.353,
+   "para": 1
+  },
+  {
+   "id": "w16",
+   "text": "The",
+   "start": 6.573,
+   "end": 6.693,
+   "para": 1
+  },
+  {
+   "id": "w17",
+   "text": "North",
+   "start": 6.693,
+   "end": 7.053,
+   "para": 1
+  },
+  {
+   "id": "w18",
+   "text": "Sea.",
+   "start": 7.053,
+   "end": 7.293,
+   "para": 1
+  },
+  {
+   "id": "w19",
+   "text": "Russia's",
+   "start": 7.513,
+   "end": 7.629,
+   "para": 1
+  },
+  {
+   "id": "w20",
+   "text": "Baltic",
+   "start": 7.629,
+   "end": 7.764,
+   "para": 1
+  },
+  {
+   "id": "w21",
+   "text": "Fleet",
+   "start": 7.764,
+   "end": 7.88,
+   "para": 1
+  },
+  {
+   "id": "w22",
+   "text": "is",
+   "start": 7.88,
+   "end": 7.919,
+   "para": 1
+  },
+  {
+   "id": "w23",
+   "text": "sailing",
+   "start": 7.919,
+   "end": 8.054,
+   "para": 1
+  },
+  {
+   "id": "w24",
+   "text": "around",
+   "start": 8.054,
+   "end": 8.189,
+   "para": 1
+  },
+  {
+   "id": "w25",
+   "text": "the",
+   "start": 8.189,
+   "end": 8.228,
+   "para": 1
+  },
+  {
+   "id": "w26",
+   "text": "world",
+   "start": 8.228,
+   "end": 8.344,
+   "para": 1
+  },
+  {
+   "id": "w27",
+   "text": "to",
+   "start": 8.344,
+   "end": 8.402,
+   "para": 1
+  },
+  {
+   "id": "w28",
+   "text": "fight",
+   "start": 8.402,
+   "end": 8.498,
+   "para": 1
+  },
+  {
+   "id": "w29",
+   "text": "Japan,",
+   "start": 8.498,
+   "end": 8.633,
+   "para": 1
+  },
+  {
+   "id": "w30",
+   "text": "and",
+   "start": 8.833,
+   "end": 9.291,
+   "para": 1
+  },
+  {
+   "id": "w31",
+   "text": "the",
+   "start": 9.291,
+   "end": 9.596,
+   "para": 1
+  },
+  {
+   "id": "w32",
+   "text": "sailors",
+   "start": 9.596,
+   "end": 10.663,
+   "para": 1
+  },
+  {
+   "id": "w33",
+   "text": "are",
+   "start": 10.663,
+   "end": 11.121,
+   "para": 1
+  },
+  {
+   "id": "w34",
+   "text": "terrified.",
+   "start": 11.121,
+   "end": 12.645,
+   "para": 1
+  },
+  {
+   "id": "w35",
+   "text": "Rumors",
+   "start": 12.865,
+   "end": 13.264,
+   "para": 1
+  },
+  {
+   "id": "w36",
+   "text": "say",
+   "start": 13.264,
+   "end": 13.492,
+   "para": 1
+  },
+  {
+   "id": "w37",
+   "text": "Japanese",
+   "start": 13.492,
+   "end": 14.118,
+   "para": 1
+  },
+  {
+   "id": "w38",
+   "text": "torpedo",
+   "start": 14.118,
+   "end": 14.744,
+   "para": 1
+  },
+  {
+   "id": "w39",
+   "text": "boats",
+   "start": 14.744,
+   "end": 15.085,
+   "para": 1
+  },
+  {
+   "id": "w40",
+   "text": "are",
+   "start": 15.085,
+   "end": 15.256,
+   "para": 1
+  },
+  {
+   "id": "w41",
+   "text": "hiding",
+   "start": 15.256,
+   "end": 15.655,
+   "para": 1
+  },
+  {
+   "id": "w42",
+   "text": "in",
+   "start": 15.655,
+   "end": 15.825,
+   "para": 1
+  },
+  {
+   "id": "w43",
+   "text": "the",
+   "start": 15.825,
+   "end": 15.939,
+   "para": 1
+  },
+  {
+   "id": "w44",
+   "text": "dark.",
+   "start": 15.939,
+   "end": 16.281,
+   "para": 1
+  },
+  {
+   "id": "w45",
+   "text": "Near",
+   "start": 16.701,
+   "end": 16.915,
+   "para": 2
+  },
+  {
+   "id": "w46",
+   "text": "the",
+   "start": 16.915,
+   "end": 17.022,
+   "para": 2
+  },
+  {
+   "id": "w47",
+   "text": "Dogger",
+   "start": 17.022,
+   "end": 17.343,
+   "para": 2
+  },
+  {
+   "id": "w48",
+   "text": "Bank,",
+   "start": 17.343,
+   "end": 17.611,
+   "para": 2
+  },
+  {
+   "id": "w49",
+   "text": "they",
+   "start": 17.811,
+   "end": 17.961,
+   "para": 2
+  },
+  {
+   "id": "w50",
+   "text": "spot",
+   "start": 17.961,
+   "end": 18.263,
+   "para": 2
+  },
+  {
+   "id": "w51",
+   "text": "small",
+   "start": 18.263,
+   "end": 18.564,
+   "para": 2
+  },
+  {
+   "id": "w52",
+   "text": "lights.",
+   "start": 18.564,
+   "end": 18.865,
+   "para": 2
+  },
+  {
+   "id": "w53",
+   "text": "Trawlers",
+   "start": 19.085,
+   "end": 19.606,
+   "para": 2
+  },
+  {
+   "id": "w54",
+   "text": "from",
+   "start": 19.606,
+   "end": 19.866,
+   "para": 2
+  },
+  {
+   "id": "w55",
+   "text": "Hull,",
+   "start": 19.866,
+   "end": 20.126,
+   "para": 2
+  },
+  {
+   "id": "w56",
+   "text": "nets",
+   "start": 20.126,
+   "end": 20.452,
+   "para": 2
+  },
+  {
+   "id": "w57",
+   "text": "down,",
+   "start": 20.452,
+   "end": 20.777,
+   "para": 2
+  },
+  {
+   "id": "w58",
+   "text": "unable",
+   "start": 20.777,
+   "end": 21.298,
+   "para": 2
+  },
+  {
+   "id": "w59",
+   "text": "to",
+   "start": 21.298,
+   "end": 21.493,
+   "para": 2
+  },
+  {
+   "id": "w60",
+   "text": "run.",
+   "start": 21.493,
+   "end": 21.753,
+   "para": 2
+  },
+  {
+   "id": "w61",
+   "text": "Searchlights.",
+   "start": 22.173,
+   "end": 22.887,
+   "para": 3
+  },
+  {
+   "id": "w62",
+   "text": "Then",
+   "start": 23.107,
+   "end": 23.382,
+   "para": 3
+  },
+  {
+   "id": "w63",
+   "text": "gunfire.",
+   "start": 23.382,
+   "end": 23.934,
+   "para": 3
+  },
+  {
+   "id": "w64",
+   "text": "The",
+   "start": 24.354,
+   "end": 24.465,
+   "para": 4
+  },
+  {
+   "id": "w65",
+   "text": "trawler",
+   "start": 24.465,
+   "end": 24.855,
+   "para": 4
+  },
+  {
+   "id": "w66",
+   "text": "Crane",
+   "start": 24.855,
+   "end": 25.189,
+   "para": 4
+  },
+  {
+   "id": "w67",
+   "text": "sinks.",
+   "start": 25.189,
+   "end": 25.523,
+   "para": 4
+  },
+  {
+   "id": "w68",
+   "text": "Two",
+   "start": 25.743,
+   "end": 25.967,
+   "para": 4
+  },
+  {
+   "id": "w69",
+   "text": "fishermen",
+   "start": 25.967,
+   "end": 26.471,
+   "para": 4
+  },
+  {
+   "id": "w70",
+   "text": "are",
+   "start": 26.471,
+   "end": 26.639,
+   "para": 4
+  },
+  {
+   "id": "w71",
+   "text": "killed.",
+   "start": 26.639,
+   "end": 26.919,
+   "para": 4
+  },
+  {
+   "id": "w72",
+   "text": "In",
+   "start": 27.139,
+   "end": 27.312,
+   "para": 4
+  },
+  {
+   "id": "w73",
+   "text": "the",
+   "start": 27.312,
+   "end": 27.427,
+   "para": 4
+  },
+  {
+   "id": "w74",
+   "text": "chaos,",
+   "start": 27.427,
+   "end": 27.829,
+   "para": 4
+  },
+  {
+   "id": "w75",
+   "text": "Russian",
+   "start": 28.029,
+   "end": 28.344,
+   "para": 4
+  },
+  {
+   "id": "w76",
+   "text": "ships",
+   "start": 28.344,
+   "end": 28.606,
+   "para": 4
+  },
+  {
+   "id": "w77",
+   "text": "even",
+   "start": 28.606,
+   "end": 28.921,
+   "para": 4
+  },
+  {
+   "id": "w78",
+   "text": "hit",
+   "start": 28.921,
+   "end": 29.13,
+   "para": 4
+  },
+  {
+   "id": "w79",
+   "text": "each",
+   "start": 29.13,
+   "end": 29.393,
+   "para": 4
+  },
+  {
+   "id": "w80",
+   "text": "other.",
+   "start": 29.393,
+   "end": 29.602,
+   "para": 4
+  },
+  {
+   "id": "w81",
+   "text": "The",
+   "start": 30.022,
+   "end": 30.12,
+   "para": 5
+  },
+  {
+   "id": "w82",
+   "text": "fleet",
+   "start": 30.12,
+   "end": 30.412,
+   "para": 5
+  },
+  {
+   "id": "w83",
+   "text": "sails",
+   "start": 30.412,
+   "end": 30.703,
+   "para": 5
+  },
+  {
+   "id": "w84",
+   "text": "on",
+   "start": 30.703,
+   "end": 30.849,
+   "para": 5
+  },
+  {
+   "id": "w85",
+   "text": "without",
+   "start": 30.849,
+   "end": 31.19,
+   "para": 5
+  },
+  {
+   "id": "w86",
+   "text": "stopping.",
+   "start": 31.19,
+   "end": 31.579,
+   "para": 5
+  },
+  {
+   "id": "w87",
+   "text": "Britain",
+   "start": 31.799,
+   "end": 32.178,
+   "para": 5
+  },
+  {
+   "id": "w88",
+   "text": "is",
+   "start": 32.178,
+   "end": 32.286,
+   "para": 5
+  },
+  {
+   "id": "w89",
+   "text": "furious,",
+   "start": 32.286,
+   "end": 32.774,
+   "para": 5
+  },
+  {
+   "id": "w90",
+   "text": "and",
+   "start": 32.774,
+   "end": 32.936,
+   "para": 5
+  },
+  {
+   "id": "w91",
+   "text": "war",
+   "start": 32.936,
+   "end": 33.207,
+   "para": 5
+  },
+  {
+   "id": "w92",
+   "text": "looks",
+   "start": 33.207,
+   "end": 33.478,
+   "para": 5
+  },
+  {
+   "id": "w93",
+   "text": "close.",
+   "start": 33.478,
+   "end": 33.803,
+   "para": 5
+  },
+  {
+   "id": "w94",
+   "text": "Instead,",
+   "start": 34.223,
+   "end": 34.693,
+   "para": 6
+  },
+  {
+   "id": "w95",
+   "text": "an",
+   "start": 34.853,
+   "end": 34.955,
+   "para": 6
+  },
+  {
+   "id": "w96",
+   "text": "international",
+   "start": 34.955,
+   "end": 35.618,
+   "para": 6
+  },
+  {
+   "id": "w97",
+   "text": "inquiry",
+   "start": 35.618,
+   "end": 36.026,
+   "para": 6
+  },
+  {
+   "id": "w98",
+   "text": "in",
+   "start": 36.026,
+   "end": 36.179,
+   "para": 6
+  },
+  {
+   "id": "w99",
+   "text": "Paris",
+   "start": 36.179,
+   "end": 36.484,
+   "para": 6
+  },
+  {
+   "id": "w100",
+   "text": "settles",
+   "start": 36.484,
+   "end": 36.841,
+   "para": 6
+  },
+  {
+   "id": "w101",
+   "text": "it.",
+   "start": 36.841,
+   "end": 36.943,
+   "para": 6
+  },
+  {
+   "id": "w102",
+   "text": "Russia",
+   "start": 37.163,
+   "end": 37.448,
+   "para": 6
+  },
+  {
+   "id": "w103",
+   "text": "pays",
+   "start": 37.448,
+   "end": 37.733,
+   "para": 6
+  },
+  {
+   "id": "w104",
+   "text": "sixty-six",
+   "start": 37.733,
+   "end": 38.417,
+   "para": 6
+  },
+  {
+   "id": "w105",
+   "text": "thousand",
+   "start": 38.417,
+   "end": 38.873,
+   "para": 6
+  },
+  {
+   "id": "w106",
+   "text": "pounds.",
+   "start": 38.873,
+   "end": 39.272,
+   "para": 6
+  },
+  {
+   "id": "w107",
+   "text": "And",
+   "start": 39.692,
+   "end": 39.881,
+   "para": 7
+  },
+  {
+   "id": "w108",
+   "text": "the",
+   "start": 39.881,
+   "end": 40.008,
+   "para": 7
+  },
+  {
+   "id": "w109",
+   "text": "fleet?",
+   "start": 40.008,
+   "end": 40.387,
+   "para": 7
+  },
+  {
+   "id": "w110",
+   "text": "Seven",
+   "start": 40.607,
+   "end": 40.91,
+   "para": 7
+  },
+  {
+   "id": "w111",
+   "text": "months",
+   "start": 40.91,
+   "end": 41.214,
+   "para": 7
+  },
+  {
+   "id": "w112",
+   "text": "later,",
+   "start": 41.214,
+   "end": 41.517,
+   "para": 7
+  },
+  {
+   "id": "w113",
+   "text": "Japan",
+   "start": 41.787,
+   "end": 42.161,
+   "para": 7
+  },
+  {
+   "id": "w114",
+   "text": "destroys",
+   "start": 42.161,
+   "end": 42.641,
+   "para": 7
+  },
+  {
+   "id": "w115",
+   "text": "it",
+   "start": 42.641,
+   "end": 42.748,
+   "para": 7
+  },
+  {
+   "id": "w116",
+   "text": "at",
+   "start": 42.748,
+   "end": 42.855,
+   "para": 7
+  },
+  {
+   "id": "w117",
+   "text": "Tsushima.",
+   "start": 42.855,
+   "end": 43.389,
+   "para": 7
+  }
+ ]
+}
