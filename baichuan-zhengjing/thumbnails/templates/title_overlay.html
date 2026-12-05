@@ -12,6 +12,8 @@ html,body{width:1280px;height:720px;overflow:hidden;background:#000}
   /* 字体只有一个字重：用同色描边加粗，数值可调 */
   -webkit-text-stroke:var(--bold,3.5px) currentColor;paint-order:stroke fill}
 .hl{color:var(--hl)}
+/* 加粗：字体只有一个字重，用同色描边加粗（--stroke 控制粗细） */
+.t,.t .hl{-webkit-text-stroke:var(--stroke,0px) currentColor;paint-order:stroke fill}
 /* A：黑色毛边框内，两行居中 */
 .A{left:130px;width:1020px;top:478px;height:214px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .A .l1{font-size:92px;letter-spacing:6px}
@@ -33,6 +35,7 @@ if(q.get('font')){const ff=new FontFace('TitleFont',`url(${q.get('font')})`);doc
 const t=document.getElementById('t'); const lay=q.get('layout');
 t.classList.add(lay); t.style.fontFamily=fam; t.style.fontWeight=q.get('font')?'normal':'900';
 t.style.setProperty('--hl', q.get('hl')||'#FFD21F');
+t.style.setProperty('--stroke', (q.get('stroke')||'0')+'px');
 const l1=q.get('l1'), l2a=q.get('l2a'), l2b=q.get('l2b');
 const under=`<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M4 18 C120 8 280 10 396 14" stroke="#E3201B" stroke-width="10" stroke-linecap="round" fill="none"/></svg>`;
 t.innerHTML=`<div class="l1">${l1}</div><div class="l2">${l2a}<span class="hl ${lay==='B'?'u':''}">${l2b}${lay==='B'?under:''}</span></div>`;
