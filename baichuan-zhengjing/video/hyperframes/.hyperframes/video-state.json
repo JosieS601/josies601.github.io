@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "historyId": "cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "CLAUDE.md": {
+      "hash": "97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/97/97553e61c526a0958e8fc333a25b3b87cc81796a820b9dd40a32b1581fc31013"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/53/53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "78f04b1c1ae6ed793a31458c029a3b96bc331056f83367a8321c155df87e8a14",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/78/78f04b1c1ae6ed793a31458c029a3b96bc331056f83367a8321c155df87e8a14"
+    },
+    "meta.json": {
+      "hash": "5a6f7a2cb4f59749d2dae2ffc8266eb5397d589f175264a591ccb26d614da07f",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/5a/5a6f7a2cb4f59749d2dae2ffc8266eb5397d589f175264a591ccb26d614da07f"
+    },
+    "package.json": {
+      "hash": "1e7bf1d2586f64b8e42486fdaf6f94a6374ec2c5c789b069522e43f9076315cc",
+      "content": "/root/.cache/hyperframes/history/cbf2bfd3-32a9-4fd2-8c6c-2fd41d03ed09/blobs/1e/1e7bf1d2586f64b8e42486fdaf6f94a6374ec2c5c789b069522e43f9076315cc"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "787ab620-3296-4bc0-8562-58a7d8b6a8da",
+      "completedAt": 1796473569426,
+      "output": "/tmp/claude-0/-home-user-josies601-github-io/05314ad0-ad14-5e8e-924f-0720883567ef/scratchpad/hf_test.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
