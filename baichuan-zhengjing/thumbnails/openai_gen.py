@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""用 OpenAI 图像模型生成《白川政经》封面。
+
+用法：
+  python3 openai_gen.py prompts/第8期_B.txt out/第8期_B.png 图1.png 图2.png ... [--model gpt-image-2] [--n 2]
+第一张输入图是本期主角照片，其余是风格参考图。
+key 由云端代理注入（host api.openai.com），这里只发占位值。
+"""
+import argparse, base64, json, subprocess, sys
+from pathlib import Path
+from PIL import Image
+
+ap = argparse.ArgumentParser()
+ap.add_argument("prompt"); ap.add_argument("out"); ap.add_argument("images", nargs="+")
+ap.add_argument("--model", default="gpt-image-2")
+ap.add_argument("--size", default="2048x1152")  # 16:9，宽高须为 16 的倍数
+ap.add_argument("--quality", default="high")
+ap.add_argument("--n", type=int, default=1)
+a = ap.parse_args()
+
+cmd = ["curl", "-sS", "--max-time", "600", "https://api.openai.com/v1/images/edits",
+       "-H", "Authorization: Bearer proxy-injected",
+       "--form-string", f"model={a.model}", "--form-string", f"size={a.size}",
+       "--form-string", f"quality={a.quality}", "--form-string", f"n={a.n}",
+       "--form-string", "prompt=" + Path(a.prompt).read_text("utf-8")]
+for im in a.images:
+    cmd += ["-F", f"image[]=@{im}"]
+r = subprocess.run(cmd, capture_output=True, text=True)
+try:
+    d = json.loads(r.stdout)
+except json.JSONDecodeError:
+    sys.exit(r.stdout[:500] + r.stderr[-500:])
+if "error" in d:
+    sys.exit(json.dumps(d["error"], ensure_ascii=False))
+out = Path(a.out); out.parent.mkdir(parents=True, exist_ok=True)
+for i, item in enumerate(d["data"], 1):
+    p = out if a.n == 1 else out.with_name(f"{out.stem}_{i}{out.suffix}")
+    raw = p.with_suffix(".raw.png"); raw.write_bytes(base64.b64decode(item["b64_json"]))
+    # 原图（高清，上传 YouTube 用）+ 1280x720 预览
+    im = Image.open(raw).convert("RGB"); w, h = im.size; nh = round(w * 9 / 16)
+    if abs(h - nh) > 2:  # 不是 16:9 才裁
+        top = (h - nh) // 2; im = im.crop((0, top, w, top + nh))
+    im.save(p); im.resize((1280, 720), Image.LANCZOS).save(p.with_name(p.stem + "_1280.png"))
+    raw.unlink(); print("saved", p, im.size)
+print("usage", json.dumps(d.get("usage", {})))

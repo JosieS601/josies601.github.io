@@ -1,0 +1,14 @@
+Create a 16:9 YouTube thumbnail. Keep a safe margin of about 4% from every edge: no text or label may touch or be cut by the edge.
+
+STYLE: copy the exact visual style of the reference thumbnails (images 2-4): a high-end investigative political documentary YouTube channel. Aged off-white paper background with subtle stains and folds, film grain, cut-out photographs, typewritten documents, red hand-drawn marker annotations, black rough brush-stroke banner behind the headline. It must look like a professional human designer made it in Photoshop, not AI art. Do NOT copy the man who appears in the reference thumbnails, and do NOT include any video duration badge.
+
+LAYOUT (follow reference image 3 — the "COVER-UP?" thumbnail — closely):
+- Right 40%: the man from image 1, cut out from his background, large chest-up close-up, IN FULL NATURAL COLOR (keep his face exactly as in the photo, natural skin tone, dark suit, dark red tie). He is the main subject and must stay in color.
+- Upper middle: a small black-and-white police-file style photo card with a paper clip, showing only a BLANK faceless grey head-and-shoulders silhouette (empty placeholder, no real face), with a small caption 「陈吉宁」 under it.
+- Next to it: a slightly rotated typewritten news clipping in Simplified Chinese reading exactly:
+  「中共中央政治局委员、上海市委书记陈吉宁涉嫌严重违纪违法，目前正接受中央纪委国家监委审查调查。」
+  The phrase 「涉嫌严重违纪违法」 is highlighted with a red highlighter bar. A curved red hand-drawn arrow goes from the clipping toward the man.
+- Bottom-left: a black rough brush-stroke banner with a huge bold distressed condensed headline in Simplified Chinese: 「政治局大清洗」. 「政治局」 in white, 「大清洗」 in red (#E3201B). Chinese characters must be correct and crisp.
+- Top-left corner, fully inside the frame with a clear margin from the top and left edges: a small red rectangular label with white text 「白川政经」.
+
+COLOR: beige paper, black, grey, with red as the only accent; the man stays in color.
