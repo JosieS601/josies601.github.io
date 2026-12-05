@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+/* 旧纸底 */
+.canvas{background:#e9e0cf}
+.paper{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 30% 40%,rgba(255,255,255,.55),transparent 60%),
+  radial-gradient(ellipse at 90% 100%,rgba(120,90,50,.25),transparent 55%),
+  linear-gradient(90deg,transparent 49.6%,rgba(0,0,0,.05) 50%,transparent 50.4%)}
+/* 右侧主角：黑白大特写 */
+.hero{position:absolute;right:-30px;bottom:0;height:700px;z-index:5;
+  filter:grayscale(1) contrast(1.45) brightness(1.02) drop-shadow(-8px 0 0 rgba(0,0,0,.15))}
+/* 左上：通报原文（剪报） */
+.doc{position:absolute;left:252px;top:58px;width:452px;z-index:8;background:#f7f3ea;
+  padding:20px 22px 22px;transform:rotate(-1.6deg);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.doc .src{font:400 17px 'Special Elite';color:#444;margin-bottom:8px;letter-spacing:1px}
+.doc p{font:400 24px/1.66 'Noto Serif SC';color:#1b1b1b;text-align:justify}
+.doc mark{background:linear-gradient(transparent 12%,#e0201c 12%,#e0201c 90%,transparent 90%);color:#fff;padding:0 2px}
+/* 左上：嫌疑人档案照（占位） */
+.mug{position:absolute;left:34px;top:84px;width:196px;z-index:9;background:#f4f1ea;padding:10px 10px 12px;
+  transform:rotate(2.5deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.mug .ph{height:210px;background:linear-gradient(#cfcfcf,#9c9c9c);position:relative;overflow:hidden}
+.mug svg{position:absolute;left:0;right:0;bottom:-2px;margin:auto;width:150px;fill:#222}
+.mug .board{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#111;color:#eee;
+  font:400 13px 'Special Elite';padding:3px 8px;text-align:center;line-height:1.3;white-space:nowrap}
+.mug .cap{font:700 22px 'Noto Sans SC';text-align:center;margin-top:8px;letter-spacing:6px;color:#111}
+.clip{position:absolute;left:96px;top:66px;width:40px;height:70px;z-index:10;border:5px solid #8a8a8a;border-radius:20px;border-bottom-color:transparent}
+/* 红笔批注 */
+.mark{position:absolute;z-index:12;pointer-events:none}
+.mark path{stroke:#e0201c;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.note{position:absolute;z-index:12;font:400 40px 'Ma Shan Zheng';color:#e0201c;transform:rotate(-6deg)}
+/* 底部笔刷黑条 + 大字 */
+.brush{position:absolute;left:-20px;bottom:40px;width:850px;height:176px;z-index:20}
+.headline{position:absolute;left:44px;bottom:60px;z-index:21;color:#fff;
+  font-size:150px;line-height:1;letter-spacing:4px}
+.headline .red{color:#ff3b30}
+</style></head>
+<body><div class="canvas grain">
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/>
+  <feDisplacementMap in="SourceGraphic" scale="8"/></filter>
+  <filter id="brushf"><feTurbulence type="fractalNoise" baseFrequency=".02 .09" numOctaves="4" seed="2"/>
+  <feDisplacementMap in="SourceGraphic" scale="38"/></filter>
+</svg>
+<div class="paper"></div>
+<div class="tag">白川政经</div>
+<img class="hero" src="../assets/xi_cut.png">
+
+<div class="mug"><div class="ph"><svg viewBox="0 0 150 180"><circle cx="75" cy="52" r="38"/><path d="M5 180 C8 118 40 100 75 100 C110 100 142 118 145 180 Z"/></svg>
+  <div class="board">SHANGHAI<br>2026·11·24</div></div><div class="cap">陈吉宁</div></div>
+<div class="clip"></div>
+
+<div class="doc"><div class="src">XINHUA · 2026.11.24</div>
+<p>中共中央政治局委员、上海市委书记<br>陈吉宁<mark id="key">涉嫌严重违纪违法</mark>，<br>目前正接受中央纪委国家监委<br>审查调查。</p></div>
+
+<svg class="mark" id="ring" width="10" height="10"><path stroke-width="6" d=""/></svg>
+<svg class="mark" style="left:560px;top:250px" width="240" height="250" viewBox="0 0 240 250">
+  <path stroke-width="7" d="M20 10 C120 30 190 100 196 222"/><path stroke-width="7" d="M168 196 L198 230 L222 190"/></svg>
+<div class="note" style="left:300px;top:300px">第四个倒下</div>
+
+<svg class="brush" viewBox="0 0 760 176" preserveAspectRatio="none">
+  <path filter="url(#brushf)" fill="#111" d="M30 30 L740 22 L732 154 L24 160 Z"/></svg>
+<div class="headline">政治局<span class="red">大清洗</span></div>
+</div>
+<script>
+// 红圈：围住高亮句（按实际排版位置画，换文字也不会偏）
+const k=document.getElementById('key').getBoundingClientRect(), r=document.getElementById('ring');
+const px=34, py=26, w=k.width+px*2, h=k.height+py*2;
+r.style.left=(k.left-px)+'px'; r.style.top=(k.top-py)+'px';
+r.setAttribute('width',w); r.setAttribute('height',h); r.setAttribute('viewBox',`0 0 ${w} ${h}`);
+r.querySelector('path').setAttribute('d',
+ `M${w*.12} ${h*.62} C${w*.02} ${h*.12} ${w*.45} ${h*.04} ${w*.72} ${h*.08} C${w*.98} ${h*.14} ${w*1.0} ${h*.7} ${w*.82} ${h*.9} C${w*.6} ${h*1.02} ${w*.18} ${h*.98} ${w*.06} ${h*.72} C${w*.0} ${h*.5} ${w*.08} ${h*.3} ${w*.3} ${h*.18}`);
+</script></body></html>

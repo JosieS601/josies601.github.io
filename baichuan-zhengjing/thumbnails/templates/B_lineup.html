@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+.canvas{background:#0d0d0d}
+/* 深色底：微弱的红色暗角 */
+.bg{position:absolute;inset:0;background:
+  radial-gradient(ellipse at 22% 45%,#3a0c0c 0%,#160606 45%,#0b0b0b 80%)}
+/* 左侧主角 */
+.hero{position:absolute;left:-40px;bottom:96px;height:610px;z-index:5;
+  filter:grayscale(1) contrast(1.3) brightness(1.22) drop-shadow(0 0 30px rgba(0,0,0,.9))}
+/* 右侧：政治局座位格 */
+.grid{position:absolute;left:520px;top:34px;width:732px;display:grid;
+  grid-template-columns:repeat(4,1fr);gap:14px;z-index:6}
+.card{position:relative;height:262px;background:#1b1b1b;border:2px solid #2c2c2c;overflow:hidden}
+.card .sil{position:absolute;inset:0;background:linear-gradient(#e9e9e9,#bdbdbd)}
+.card svg.person{position:absolute;left:0;right:0;bottom:-2px;margin:auto;width:150px;fill:#151515;opacity:.88}
+.card .name{position:absolute;left:0;right:0;bottom:0;background:#0d0d0d;color:#fff;text-align:center;
+  font:700 24px 'Noto Sans SC';padding:4px 0 6px;letter-spacing:4px}
+.card .q{position:absolute;left:0;right:0;top:86px;text-align:center;color:#d6201f;
+  font:900 76px 'Noto Sans SC';line-height:1;z-index:2}
+.card.out .sil{filter:brightness(.92)}
+/* 红叉：手绘感 */
+.x{position:absolute;inset:6px 6px 40px;z-index:3}
+.x path{stroke:#e0201c;stroke-width:13;stroke-linecap:round;fill:none;filter:url(#rough)}
+/* 陈吉宁：红圈 */
+.ring{position:absolute;z-index:20;left:1004px;top:300px;width:240px;height:300px;pointer-events:none}
+.ring path{stroke:#e0201c;stroke-width:7;fill:none;filter:url(#rough)}
+/* 底部大字 */
+.headline{position:absolute;left:36px;bottom:20px;z-index:30;
+  font-size:150px;line-height:1;color:#fff;letter-spacing:2px;
+  text-shadow:0 6px 0 rgba(0,0,0,.6)}
+.headline .red{color:#e0201c}
+.underline{position:absolute;left:560px;bottom:12px;z-index:29;width:690px;height:30px}
+.underline path{stroke:#e0201c;stroke-width:12;stroke-linecap:round;fill:none;filter:url(#rough)}
+</style></head>
+<body><div class="canvas grain">
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/>
+  <feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+  <symbol id="person" viewBox="0 0 150 180"><circle cx="75" cy="52" r="38"/>
+    <path d="M5 180 C8 118 40 100 75 100 C110 100 142 118 145 180 Z"/></symbol>
+</svg>
+<div class="bg"></div>
+<div class="tag">白川政经</div>
+<img class="hero" src="../assets/xi_cut.png">
+
+<div class="grid" id="grid"></div>
+<svg class="ring" viewBox="0 0 240 300"><path d="M120 8 C205 6 236 70 232 150 C228 240 190 292 112 290 C40 288 6 230 8 150 C10 64 50 12 132 14"/></svg>
+<svg class="underline" viewBox="0 0 690 30"><path d="M6 20 C200 10 420 12 684 16"/></svg>
+<div class="headline">下一个<span class="red">是谁？</span></div>
+</div>
+<script>
+// 8 张座位卡：倒下的打红叉（以后换成真人照片），其余为问号
+const seats=[["何卫东",1],["？",0],["张又侠",1],["？",0],["？",0],["马兴瑞",1],["？",0],["陈吉宁",1]];
+const g=document.getElementById('grid');
+for(const [n,out] of seats){
+  const c=document.createElement('div');c.className='card'+(out?' out':'');
+  c.innerHTML=`<div class="sil"></div><svg class="person" viewBox="0 0 150 180"><use href="#person"/></svg>`+
+   (out?`<svg class="x" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 10 L90 88"/><path d="M90 12 L12 90"/></svg><div class="name">${n}</div>`
+       :`<div class="q">？</div><div class="name">&nbsp;</div>`);
+  g.appendChild(c);
+}
+</script>
+</body></html>
