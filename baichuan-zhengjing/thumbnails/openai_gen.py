@@ -13,15 +13,17 @@ from PIL import Image
 ap = argparse.ArgumentParser()
 ap.add_argument("prompt"); ap.add_argument("out"); ap.add_argument("images", nargs="+")
 ap.add_argument("--model", default="gpt-image-2")
-ap.add_argument("--size", default="2048x1152")  # 16:9，宽高须为 16 的倍数
+ap.add_argument("--size", default="1280x720")  # 16:9，宽高须为 16 的倍数；调试阶段用 720p 省用量
 ap.add_argument("--quality", default="high")
 ap.add_argument("--n", type=int, default=1)
+ap.add_argument("--fidelity", default="", help="input_fidelity：high 尽量保留输入照片的人脸")
 a = ap.parse_args()
 
 cmd = ["curl", "-sS", "--max-time", "600", "https://api.openai.com/v1/images/edits",
        "-H", "Authorization: Bearer proxy-injected",
        "--form-string", f"model={a.model}", "--form-string", f"size={a.size}",
        "--form-string", f"quality={a.quality}", "--form-string", f"n={a.n}",
+       *([ "--form-string", f"input_fidelity={a.fidelity}"] if a.fidelity else []),
        "--form-string", "prompt=" + Path(a.prompt).read_text("utf-8")]
 for im in a.images:
     cmd += ["-F", f"image[]=@{im}"]

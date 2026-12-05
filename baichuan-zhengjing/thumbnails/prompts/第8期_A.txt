@@ -1,14 +1,10 @@
-Create a 16:9 YouTube thumbnail. Keep a safe margin of about 4% from every edge: no text or label may touch or be cut by the edge.
+Image 1 is a real press photo of the main subject. Image 2 is the reference YouTube thumbnail.
 
-STYLE: copy the exact visual style of the reference thumbnails (images 2-4): a high-end investigative political documentary YouTube channel. Aged off-white paper background with subtle stains and folds, film grain, cut-out photographs, typewritten documents, red hand-drawn marker annotations, black rough brush-stroke banner behind the headline. It must look like a professional human designer made it in Photoshop, not AI art. Do NOT copy the man who appears in the reference thumbnails, and do NOT include any video duration badge.
-
-LAYOUT (follow reference image 3 — the "COVER-UP?" thumbnail — closely):
-- Right 40%: the man from image 1, cut out from his background, large chest-up close-up, IN FULL NATURAL COLOR (keep his face exactly as in the photo, natural skin tone, dark suit, dark red tie). He is the main subject and must stay in color.
-- Upper middle: a small black-and-white police-file style photo card with a paper clip, showing only a BLANK faceless grey head-and-shoulders silhouette (empty placeholder, no real face), with a small caption 「陈吉宁」 under it.
-- Next to it: a slightly rotated typewritten news clipping in Simplified Chinese reading exactly:
-  「中共中央政治局委员、上海市委书记陈吉宁涉嫌严重违纪违法，目前正接受中央纪委国家监委审查调查。」
-  The phrase 「涉嫌严重违纪违法」 is highlighted with a red highlighter bar. A curved red hand-drawn arrow goes from the clipping toward the man.
-- Bottom-left: a black rough brush-stroke banner with a huge bold distressed condensed headline in Simplified Chinese: 「政治局大清洗」. 「政治局」 in white, 「大清洗」 in red (#E3201B). Chinese characters must be correct and crisp.
-- Top-left corner, fully inside the frame with a clear margin from the top and left edges: a small red rectangular label with white text 「白川政经」.
-
-COLOR: beige paper, black, grey, with red as the only accent; the man stays in color.
+Recreate image 2 almost exactly: same aged off-white paper background, same layout and proportions, same typewritten document with red highlight, same red hand-drawn circle and red arrow, same black rough brush-stroke banner, same textures. Only these changes:
+1. Replace the large color portrait on the right (John F. Kennedy) with the man from image 1, in the same position and size, in full color. Use his real photo: keep his face, skin tone, hair, waving hand, dark suit and dark red tie EXACTLY as photographed — natural, bright, sharp, correctly exposed colors, like a high-resolution news photo. Do not repaint, darken, yellow or stylize his face. Cut him out of the red background.
+2. The black-and-white portrait of the bearded man on the far left, the mugshot photo, and the small portrait with the American flag become empty placeholders: faceless grey blank head-and-shoulders silhouettes, black-and-white, same frames and positions. Replace the American flag with the flag of the People's Republic of China. Under the mugshot placeholder write 「陈吉宁」 in small text instead of the police board.
+3. Keep the circled object (the bullet) area but replace the bullet with a small red Communist Party membership card or a sealed document envelope, still circled in red, with the label 「立案审查」 instead of "CE 399".
+4. Replace the typewritten English paragraph with this Simplified Chinese text in a retro typewriter-style Chinese font: 「中共中央政治局委员、上海市委书记陈吉宁涉嫌严重违纪违法，目前正接受中央纪委国家监委审查调查。」 Highlight 「涉嫌严重违纪违法」 with the same red highlight bar.
+5. Replace the headline "COVER-UP?" with 「大清洗？」 on the same black brush-stroke banner, in the same style of font: a bold, slightly distressed retro typewriter/stencil look, white. Characters must be correct and crisp.
+6. Add a small red rectangular label with white text 「白川政经」 in the top-left corner, fully inside the frame.
+Remove the video duration badge. The result should look like the original designer's thumbnail, not AI art.

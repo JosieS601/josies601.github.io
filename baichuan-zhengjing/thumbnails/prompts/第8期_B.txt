@@ -1,11 +1,8 @@
-Create a 16:9 YouTube thumbnail. Keep a safe margin of about 4% from every edge: no text or label may touch or be cut by the edge.
+Image 1 is a real press photo of the main subject. Image 2 is the reference YouTube thumbnail.
 
-STYLE: copy the exact visual style of the reference thumbnails (images 2-4): a high-end investigative political documentary YouTube channel. Photographic, gritty, printed-paper texture, film grain, black background, bold condensed sans-serif headline, red hand-drawn marker circle and underline. It must look like a professional human designer made it in Photoshop, not AI art. Do NOT copy the man who appears in the reference thumbnails, and do NOT include any video duration badge.
-
-LAYOUT (follow reference image 2 closely):
-- Left third: the man from image 1, cut out from his background, large chest-up close-up, IN FULL NATURAL COLOR (keep his face exactly as in the photo, natural skin tone, dark suit, dark red tie), lit dramatically against a near-black background. He is the main subject and must stay in color.
-- Right two-thirds: a grid of 8 small dark portrait cards in 2 rows of 4, like reference image 2. Every card shows a faceless, featureless WHITE BLANK head-and-shoulders silhouette in black-and-white (these are empty placeholders, no real faces). Four of the cards have a thick red hand-drawn X over them. One of those X cards (bottom row, rightmost) is also circled with a red hand-drawn marker circle. Two of the other cards have a red question mark on the blank face.
-- Bottom, across the full width: huge bold condensed headline in Simplified Chinese: 「下一个是谁？」. The characters 「下一个」 in white, 「是谁？」 in red (#E3201B). A rough red marker underline under 「是谁？」. Chinese characters must be correct and crisp.
-- Top-left corner, fully inside the frame with a clear margin from the top and left edges: a small red rectangular label with white text 「白川政经」.
-
-COLOR: mostly black, white and grey; red is the only accent color; the man stays in color.
+Recreate image 2 almost exactly: same layout, same grid of portrait cards, same dark background, same textures, same red hand-drawn circle and underline, same proportions and spacing. Only these changes:
+1. Replace the large color portrait on the left (the bearded man) with the man from image 1. Use his real photo from image 1: keep his face, skin tone, hair, waving hand, dark suit and dark red tie EXACTLY as photographed — natural, bright, sharp, correctly exposed colors, like a high-resolution news photo. Do not repaint, darken, yellow or stylize his face. Simply cut him out of the red background and place him where the bearded man is, in full color.
+2. Every small card in the grid is an empty placeholder: a faceless white blank head-and-shoulders silhouette in black-and-white, exactly like the faceless cards in image 2. Replace the circled JFK photo with the same kind of faceless blank silhouette, keep the red circle around it, and add a red hand-drawn X over it. Add red X marks over three other cards. Keep the red question marks on two cards as in image 2.
+3. Replace the headline "WHO IS THE DEEP STATE?" with the Simplified Chinese headline 「下一个是谁？」 in the same kind of font: a very bold, tall, condensed, modern sans-serif with the same weight and slight print texture. 「下一个」 white, 「是谁？」 red, with the same red marker underline under the red part. Characters must be correct and crisp.
+4. Add a small red rectangular label with white text 「白川政经」 in the top-left corner, fully inside the frame.
+Remove the video duration badge. The result should look like the original designer's thumbnail, not AI art.
