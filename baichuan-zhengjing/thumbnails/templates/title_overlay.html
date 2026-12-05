@@ -8,7 +8,9 @@
 html,body{width:1280px;height:720px;overflow:hidden;background:#000}
 #bg{position:absolute;inset:0;width:1280px;height:720px}
 .t{position:absolute;color:#fff;line-height:1.08;white-space:nowrap;
-  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+  -webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;
+  /* 字体只有一个字重：用同色描边加粗，数值可调 */
+  -webkit-text-stroke:var(--bold,3.5px) currentColor;paint-order:stroke fill}
 .hl{color:var(--hl)}
 /* A：黑色毛边框内，两行居中 */
 .A{left:130px;width:1020px;top:478px;height:214px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
