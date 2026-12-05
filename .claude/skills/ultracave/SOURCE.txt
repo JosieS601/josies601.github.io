@@ -1,0 +1,1 @@
+Copied unchanged from https://github.com/JuliusBrussee/caveman (skills/ultracave, commit c1b12c1), Apache-2.0. Hooks and CLI not installed.
