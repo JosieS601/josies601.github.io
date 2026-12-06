@@ -13,7 +13,8 @@
 5. 暂时不加“白川政经”红底白字频道标，等主图风格定下来再单独设计。
 6. 样品图一律用 1280x720（模型下限）；用户定稿后给**真 4K**（3840x2160）：让 OpenAI 按大尺寸重新生成，再排标题、轻降噪，不能只是把 720P 放大。生成的图和样品可能有差异（构图、配角的脸），要和用户确认。
 7. 默认配音：Fish Audio 声音“白川政经-老颜-1120”，只出 WAV。
-8. 视频参考片段放在私有仓库 `JosieS601/baichuan-video-refs`（不放公开仓库），分析结论写在那边的 `NOTES.md`。
+8. **省 API 成本**：只有封面用 OpenAI 生图；视频里的画面（纹理、调色、图表、地图、字卡、动画）一律用我自己的代码（PIL/ffmpeg/HyperFrames）做，不调用付费生成 API。
+9. 视频参考片段放在私有仓库 `JosieS601/baichuan-video-refs`（不放公开仓库），分析结论写在那边的 `NOTES.md`。
 
 工具：`.claude/skills/laoyan-voice/`（配音）、`baichuan-zhengjing/thumbnails/`（封面：`STYLE_GUIDE.md` 风格库与流程，`openai_gen.py` 生图，`finish/title.js` 排标题，`finish/finish.py` 降噪+2160P）。
 音频、照片、字体文件、文稿都不进公开仓库（已 gitignore）。

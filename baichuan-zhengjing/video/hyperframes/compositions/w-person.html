@@ -10,30 +10,30 @@
     .frame2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 22%); }
     .mark { position: absolute; left: 96px; bottom: 82px; font-family: "NSerif"; font-weight: 400; font-size: 28px; letter-spacing: 8px; color: rgb(239 201 152 / 70%); }
     .mark2 { position: absolute; right: 96px; bottom: 82px; font-family: "Playfair Display", serif; font-style: italic; font-size: 28px; letter-spacing: 3px; color: rgb(202 145 109 / 85%); }
-    #root { position: absolute; inset: 0; overflow: hidden; background: #3a0e0c; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
     #w2-pwrap { position: absolute; left: 230px; top: 150px; width: 540px; height: 772px; overflow: hidden; }
     #w2-photo { width: 540px; height: 772px; object-fit: cover; transform-origin: 60% 25%; }
     #w2-pf1 { position: absolute; left: 214px; top: 134px; width: 572px; height: 804px; border: 1px solid rgb(239 201 152 / 70%); }
     #w2-pf2 { position: absolute; left: 204px; top: 124px; width: 592px; height: 824px; border: 1px solid rgb(239 201 152 / 25%); }
     #w2-label { position: absolute; left: 900px; top: 250px; font-family: "NSerif"; font-weight: 600; font-size: 30px; letter-spacing: 16px; color: #ca916d; }
     #w2-name { position: absolute; left: 892px; top: 300px; font-family: "ZHS"; font-size: 170px; letter-spacing: 18px; color: #efc998; line-height: 1.1; }
-    #w2-rule { position: absolute; left: 900px; top: 510px; width: 520px; height: 1px; background: #ca916d; transform-origin: 0 50%; }
+    #w2-rule { position: absolute; left: 900px; top: 508px; width: 520px; height: 4px; background: #9a2a22; transform-origin: 0 50%; }
     .w2-role { position: absolute; left: 900px; font-family: "NSerif"; font-weight: 400; font-size: 40px; letter-spacing: 6px; color: #e9d2b0; }
     #w2-r1 { top: 548px; }
     #w2-r2 { top: 612px; }
-    #w2-r2 b { font-weight: 600; color: #efc998; }
+    #w2-r2 b { font-weight: 600; color: #efc998; border-bottom: 3px solid #9a2a22; padding-bottom: 4px; }
     #w2-q { position: absolute; left: 900px; top: 760px; font-family: "ZHS"; font-size: 52px; letter-spacing: 4px; color: #efc998; }
-    #w2-map { position: absolute; left: 1380px; top: 150px; width: 420px; opacity: 0.55; }
-    #w2-dot { position: absolute; left: 1734px; top: 360px; width: 14px; height: 14px; border-radius: 50%; background: #efc998; box-shadow: 0 0 0 8px rgb(239 201 152 / 22%); }
+    #w2-map { position: absolute; left: 1380px; top: 150px; width: 420px; opacity: 0.35; }
+    #w2-dot { position: absolute; left: 1734px; top: 360px; width: 14px; height: 14px; border-radius: 50%; background: #c8372b; box-shadow: 0 0 0 8px rgb(200 55 43 / 30%); }
     #w2-sh { position: absolute; left: 1760px; top: 344px; font-family: "NSerif"; font-weight: 600; font-size: 28px; letter-spacing: 6px; color: #efc998; }
   </style>
   <div id="root" data-composition-id="w-person" data-width="1920" data-height="1080">
-    <img class="bg" src="assets/img/w_bg.jpg" alt="" />
+    <img class="bg" src="assets/img/k_bg.jpg" alt="" />
     <div class="frame1"></div><div class="frame2"></div>
     <img id="w2-map" src="assets/img/w_map_gold.png" alt="" />
     <div id="w2-dot"></div><div id="w2-sh">上海</div>
     <div id="w2-pf2"></div><div id="w2-pf1"></div>
-    <div id="w2-pwrap"><img id="w2-photo" src="assets/img/w_chen_duo.jpg" alt="陈吉宁" /></div>
+    <div id="w2-pwrap"><img id="w2-photo" src="assets/img/k_chen.jpg" alt="陈吉宁" /></div>
     <div id="w2-label">人物 · 一</div>
     <div id="w2-name">陈吉宁</div>
     <div id="w2-rule"></div>
@@ -54,7 +54,7 @@
     tl.fromTo("#w2-name", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1.4, ease: "power2.out" }, 1.0);
     tl.fromTo("#w2-rule", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 1.6);
     tl.fromTo(".w2-role", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.3, ease: "power2.out" }, 2.0);
-    tl.fromTo("#w2-map", { opacity: 0 }, { opacity: 0.55, duration: 1.5 }, 1.4);
+    tl.fromTo("#w2-map", { opacity: 0 }, { opacity: 0.35, duration: 1.5 }, 1.4);
     tl.fromTo("#w2-dot", { scale: 0 }, { scale: 1, duration: 0.6, ease: "power2.out" }, 2.6);
     tl.fromTo("#w2-sh", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.8);
     tl.fromTo("#w2-q", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 3.2);
