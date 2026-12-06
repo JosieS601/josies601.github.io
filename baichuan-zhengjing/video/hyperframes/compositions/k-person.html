@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "LTM"; src: url("assets/fonts/lt_m.ttf") format("truetype"); }
+    @font-face { font-family: "LTDB"; src: url("assets/fonts/lt_db.ttf") format("truetype"); }
+    @font-face { font-family: "LTEL"; src: url("assets/fonts/lt_el.ttf") format("truetype"); }
+    @font-face { font-family: "SS4"; src: url("assets/fonts/ss4.ttf") format("truetype"); }
+    @font-face { font-family: "LBI"; font-style: italic; src: url("assets/fonts/lbi.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
+    .n3-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .n3-f1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 40%); }
+    .n3-f2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 18%); }
+    .n3-seal { position: absolute; right: 96px; top: 84px; width: 84px; height: 84px; }
+    .n3-no { position: absolute; right: 100px; bottom: 80px; font-family: "LBI"; font-style: italic; font-size: 28px; letter-spacing: 2px; color: rgb(202 145 109 / 85%); }
+    #n3-pw { position: absolute; left: 230px; top: 150px; width: 540px; height: 772px; overflow: hidden; }
+    #n3-photo { width: 540px; height: 772px; object-fit: cover; object-position: 100% 0; transform-origin: 60% 25%; }
+    #n3-pf1 { position: absolute; left: 214px; top: 134px; width: 572px; height: 804px; border: 1px solid rgb(239 201 152 / 65%); }
+    #n3-label { position: absolute; left: 900px; top: 250px; font-family: "LTEL"; font-size: 30px; letter-spacing: 12px; color: #ca916d; }
+    #n3-name { position: absolute; left: 892px; top: 296px; font-family: "ZHS"; font-size: 170px; letter-spacing: 18px; color: #efc998; line-height: 1.1; }
+    #n3-line { position: absolute; left: 892px; top: 492px; width: 560px; height: 22px; transform-origin: 0 50%; }
+    .n3-role { position: absolute; left: 900px; font-family: "LTM"; font-size: 40px; letter-spacing: 5px; color: #e9dcc6; }
+    #n3-r1 { top: 552px; }
+    #n3-r2 { top: 616px; }
+    #n3-r2 b { font-family: "LTDB"; font-weight: normal; color: #efc998; }
+    #n3-q { position: absolute; left: 900px; top: 770px; font-family: "ZHS"; font-size: 54px; letter-spacing: 4px; color: #efc998; }
+  </style>
+  <div id="root" data-composition-id="k-person" data-width="1920" data-height="1080">
+    <img class="n3-bg" src="assets/k2/bg.jpg" alt="" />
+    <div id="n3-pf1"></div>
+    <div id="n3-pw"><img id="n3-photo" src="assets/k2/chen_lut.png" alt="陈吉宁" /></div>
+    <div id="n3-label">人物 · 一</div>
+    <div id="n3-name">陈吉宁</div>
+    <img id="n3-line" src="assets/k2/st_line1.png" alt="" />
+    <div id="n3-r1" class="n3-role">上海市委书记</div>
+    <div id="n3-r2" class="n3-role">中共中央政治局委员 · <b>二十四席之一</b></div>
+    <div id="n3-q">他坐的，是一张什么样的桌子？</div>
+    <div class="n3-f1"></div><div class="n3-f2"></div>
+    <img class="n3-seal" id="n3-seal" src="assets/k2/seal.png" alt="白川政经" />
+    <div class="n3-no" data-layout-ignore>No. 08</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 5 }, 0);
+    tl.fromTo("#n3-photo", { scale: 1.0 }, { scale: 1.07, duration: 5, ease: "none" }, 0);
+    tl.fromTo("#n3-pw", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0.1);
+    tl.fromTo("#n3-pf1", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0.3);
+    tl.fromTo("#n3-label", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6);
+    tl.fromTo("#n3-name", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 0.8);
+    tl.fromTo("#n3-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 1.5);
+    tl.fromTo(".n3-role", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.25 }, 1.8);
+    tl.fromTo("#n3-q", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 2.8);
+    tl.fromTo("#n3-seal", { opacity: 0 }, { opacity: 0.92, duration: 0.8 }, 0.2);
+    window.__timelines["k-person"] = tl;
+  </script>
+</template>

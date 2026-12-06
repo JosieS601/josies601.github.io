@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "LTM"; src: url("assets/fonts/lt_m.ttf") format("truetype"); }
+    @font-face { font-family: "LTDB"; src: url("assets/fonts/lt_db.ttf") format("truetype"); }
+    @font-face { font-family: "LTEL"; src: url("assets/fonts/lt_el.ttf") format("truetype"); }
+    @font-face { font-family: "SS4"; src: url("assets/fonts/ss4.ttf") format("truetype"); }
+    @font-face { font-family: "LBI"; font-style: italic; src: url("assets/fonts/lbi.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
+    .n6-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .n6-f1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 40%); }
+    .n6-f2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 18%); }
+    .n6-seal { position: absolute; right: 96px; top: 84px; width: 84px; height: 84px; }
+    .n6-no { position: absolute; right: 100px; bottom: 80px; font-family: "LBI"; font-style: italic; font-size: 28px; letter-spacing: 2px; color: rgb(202 145 109 / 85%); }
+    #n6-paper { position: absolute; left: 300px; top: 170px; width: 1100px; height: 733px; box-shadow: 0 30px 70px rgb(0 0 0 / 55%); transform-origin: 50% 50%; }
+    #n6-src { position: absolute; left: 400px; top: 250px; font-family: "LTDB"; font-size: 30px; letter-spacing: 10px; color: #9a2a22; }
+    #n6-rule { position: absolute; left: 400px; top: 300px; width: 900px; height: 2px; background: #9a2a22; transform-origin: 0 50%; }
+    .n6-t { position: absolute; left: 400px; font-family: "ZHS"; font-size: 92px; letter-spacing: 10px; color: #2a1c17; }
+    #n6-t1 { top: 350px; }
+    #n6-t2 { top: 480px; }
+    #n6-t3 { top: 610px; }
+    #n6-sw { position: absolute; left: 700px; top: 706px; width: 470px; height: 40px; opacity: 0.9; mix-blend-mode: multiply; transform-origin: 0 50%; }
+    #n6-foot { position: absolute; left: 400px; top: 800px; font-family: "LTEL"; font-size: 28px; letter-spacing: 3px; color: #5a4a40; }
+    #n6-note { position: absolute; left: 1480px; top: 330px; width: 330px; font-family: "LTM"; font-size: 30px; line-height: 1.75; letter-spacing: 2px; color: #d9cbb4; }
+    #n6-note b { display: block; font-family: "LTDB"; font-weight: normal; color: #efc998; font-size: 34px; margin-bottom: 10px; }
+  </style>
+  <div id="root" data-composition-id="k-doc" data-width="1920" data-height="1080">
+    <img class="n6-bg" src="assets/k2/bg.jpg" alt="" />
+    <img id="n6-paper" src="assets/k2/paper.jpg" alt="" />
+    <div id="n6-src">中国共产党章程 · 总纲</div>
+    <div id="n6-rule"></div>
+    <img id="n6-sw" src="assets/k2/st_swipe.png" alt="" />
+    <div id="n6-t1" class="n6-t">增强“四个意识”</div>
+    <div id="n6-t2" class="n6-t">坚定“四个自信”</div>
+    <div id="n6-t3" class="n6-t">做到“两个维护”</div>
+    <div id="n6-foot">— 摘自《中国共产党章程》（2022 年 10 月修改）</div>
+    <div id="n6-note"><b>两个维护</b>坚决维护习近平同志党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导</div>
+    <div class="n6-f1"></div><div class="n6-f2"></div>
+    <img class="n6-seal" id="n6-seal" src="assets/k2/seal.png" alt="白川政经" />
+    <div class="n6-no" data-layout-ignore>No. 08</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 5 }, 0);
+    tl.fromTo("#n6-paper", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.0, ease: "power2.out" }, 0.1);
+    tl.fromTo("#n6-src", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.7);
+    tl.fromTo("#n6-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 0.8);
+    tl.fromTo(".n6-t", { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.35 }, 1.1);
+    tl.fromTo("#n6-sw", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 2.4);
+    tl.fromTo("#n6-foot", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 2.6);
+    tl.fromTo("#n6-note", { opacity: 0, x: 12 }, { opacity: 1, x: 0, duration: 0.8 }, 3.0);
+    tl.fromTo("#n6-seal", { opacity: 0 }, { opacity: 0.92, duration: 0.8 }, 0.2);
+    window.__timelines["k-doc"] = tl;
+  </script>
+</template>

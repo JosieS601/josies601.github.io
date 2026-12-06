@@ -1,0 +1,693 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#n1-img",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -21.12,
+          "top": -8.64,
+          "right": 1937.28,
+          "bottom": 1092.96,
+          "width": 1958.4,
+          "height": 1101.6
+        },
+        "containerSelector": "#k-news > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 21.12,
+          "right": 17.28,
+          "top": 8.64,
+          "bottom": 12.96
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "n1-img",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/k-news.html",
+        "bbox": {
+          "x": -21.12,
+          "y": -8.64,
+          "width": 1958.4,
+          "height": 1101.6
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5,
+        "selector": "#n2-hall",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -76.8,
+          "top": -34.56,
+          "right": 1996.8,
+          "bottom": 1131.84,
+          "width": 2073.6,
+          "height": 1166.4
+        },
+        "containerSelector": "#k-title > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 76.8,
+          "right": 76.8,
+          "top": 34.56,
+          "bottom": 51.84
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "n2-hall",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/k-title.html",
+        "bbox": {
+          "x": -76.8,
+          "y": -34.56,
+          "width": 2073.6,
+          "height": 1166.4
+        },
+        "firstSeen": 5,
+        "lastSeen": 8.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5,
+          8.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 11.667,
+        "selector": "#n3-photo",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 222.45,
+          "top": 145.5,
+          "right": 775.03,
+          "bottom": 935.49,
+          "width": 552.58,
+          "height": 789.99
+        },
+        "containerSelector": "#n3-pw",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 230,
+          "top": 150,
+          "right": 770,
+          "bottom": 922,
+          "width": 540,
+          "height": 772
+        },
+        "overflow": {
+          "left": 7.55,
+          "right": 5.03,
+          "top": 4.5,
+          "bottom": 13.49
+        },
+        "dataAttributes": {
+          "data-hf-render-id": "n3-photo",
+          "data-hf-authored-opacity": ""
+        },
+        "sourceFile": "compositions/k-person.html",
+        "bbox": {
+          "x": 222.45,
+          "y": 145.5,
+          "width": 552.58,
+          "height": 789.99
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 11.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.667
+        ]
+      }
+    ],
+    "duration": 30,
+    "samples": [
+      1.667,
+      5,
+      8.333,
+      11.667,
+      15,
+      18.333,
+      21.667,
+      25,
+      28.333
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.667,
+      8.333,
+      15,
+      21.667,
+      28.333
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 30 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"他坐的，是一张什么样的桌子？\" (9 words) is on screen 1.90 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes; see references/motion.md.",
+        "text": "他坐的，是一张什么样的桌子？",
+        "selector": "#n3-q",
+        "dataAttributes": {},
+        "sourceFile": "compositions/k-person.html",
+        "bbox": {
+          "x": 900,
+          "y": 770,
+          "width": 812,
+          "height": 54
+        },
+        "time": 13.102,
+        "words": 9,
+        "seconds": 1.898,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 12.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 12.875,
+            "opacity": 0.13,
+            "heightPx": 54
+          },
+          {
+            "time": 13,
+            "opacity": 0.36,
+            "heightPx": 54
+          },
+          {
+            "time": 13.125,
+            "opacity": 0.51,
+            "heightPx": 54
+          },
+          {
+            "time": 13.25,
+            "opacity": 0.68,
+            "heightPx": 54
+          },
+          {
+            "time": 13.375,
+            "opacity": 0.81,
+            "heightPx": 54
+          },
+          {
+            "time": 13.5,
+            "opacity": 0.91,
+            "heightPx": 54
+          },
+          {
+            "time": 14.5,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 14.625,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 14.75,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 14.875,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 15,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 15.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"二十届政治局里， 有 六位 委员同时是 地方党委书记。\" (12 words) is on screen 2.93 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "二十届政治局里， 有 六位 委员同时是 地方党委书记。",
+        "selector": "#n5-body",
+        "dataAttributes": {},
+        "sourceFile": "compositions/k-map.html",
+        "bbox": {
+          "x": 1290,
+          "y": 618,
+          "width": 320.8800000000001,
+          "height": 156.59000000000003
+        },
+        "time": 22.07,
+        "words": 12,
+        "seconds": 2.93,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 21.75,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.875,
+            "opacity": 0.14,
+            "heightPx": 157
+          },
+          {
+            "time": 22,
+            "opacity": 0.4,
+            "heightPx": 157
+          },
+          {
+            "time": 22.125,
+            "opacity": 0.56,
+            "heightPx": 157
+          },
+          {
+            "time": 22.25,
+            "opacity": 0.73,
+            "heightPx": 157
+          },
+          {
+            "time": 22.375,
+            "opacity": 0.86,
+            "heightPx": 157
+          },
+          {
+            "time": 22.5,
+            "opacity": 0.95,
+            "heightPx": 157
+          },
+          {
+            "time": 24.5,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 24.625,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 24.75,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 24.875,
+            "opacity": 1,
+            "heightPx": 157
+          },
+          {
+            "time": 25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 25.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"— 摘自《中国共产党章程》（2022 年 10 月修改）\" (10 words) is on screen 2.20 s (±0.01 s), under the 2.63 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "— 摘自《中国共产党章程》（2022 年 10 月修改）",
+        "selector": "#n6-foot",
+        "dataAttributes": {},
+        "sourceFile": "compositions/k-doc.html",
+        "bbox": {
+          "x": 400,
+          "y": 800,
+          "width": 720.78,
+          "height": 32
+        },
+        "time": 27.805,
+        "words": 10,
+        "seconds": 2.199,
+        "floorSeconds": 2.625,
+        "measured": [
+          {
+            "time": 27.5,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.625,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.75,
+            "opacity": 0.4,
+            "heightPx": 32
+          },
+          {
+            "time": 27.875,
+            "opacity": 0.69,
+            "heightPx": 32
+          },
+          {
+            "time": 28,
+            "opacity": 0.89,
+            "heightPx": 32
+          },
+          {
+            "time": 28.125,
+            "opacity": 0.97,
+            "heightPx": 32
+          },
+          {
+            "time": 28.25,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 32
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"两个维护 坚决维护习近平同志党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导\" (25 words) is on screen 1.77 s (±0.01 s), under the 6.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "两个维护 坚决维护习近平同志党中央的核心、全党的核心地位，坚决维护党中央权威和集中统一领导",
+        "selector": "#n6-note",
+        "dataAttributes": {},
+        "sourceFile": "compositions/k-doc.html",
+        "bbox": {
+          "x": 1486.02,
+          "y": 407.5,
+          "width": 320,
+          "height": 192.5
+        },
+        "time": 28.234,
+        "words": 25,
+        "seconds": 1.77,
+        "floorSeconds": 6,
+        "measured": [
+          {
+            "time": 27.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.125,
+            "opacity": 0.23,
+            "heightPx": 193
+          },
+          {
+            "time": 28.25,
+            "opacity": 0.5,
+            "heightPx": 193
+          },
+          {
+            "time": 28.375,
+            "opacity": 0.71,
+            "heightPx": 193
+          },
+          {
+            "time": 28.5,
+            "opacity": 0.86,
+            "heightPx": 193
+          },
+          {
+            "time": 28.625,
+            "opacity": 0.94,
+            "heightPx": 193
+          },
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 193
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 193
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 193
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 193
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"两个维护\" (3 words) is on screen 1.77 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "两个维护",
+        "selector": "#n6-note > b:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/k-doc.html",
+        "bbox": {
+          "x": 1486.02,
+          "y": 339,
+          "width": 144,
+          "height": 40
+        },
+        "time": 28.234,
+        "words": 3,
+        "seconds": 1.77,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 27.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 28.125,
+            "opacity": 0.23,
+            "heightPx": 40
+          },
+          {
+            "time": 28.25,
+            "opacity": 0.5,
+            "heightPx": 40
+          },
+          {
+            "time": 28.375,
+            "opacity": 0.71,
+            "heightPx": 40
+          },
+          {
+            "time": 28.5,
+            "opacity": 0.86,
+            "heightPx": 40
+          },
+          {
+            "time": 28.625,
+            "opacity": 0.94,
+            "heightPx": 40
+          },
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 40
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

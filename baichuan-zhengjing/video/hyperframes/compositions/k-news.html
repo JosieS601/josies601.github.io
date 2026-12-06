@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "LTM"; src: url("assets/fonts/lt_m.ttf") format("truetype"); }
+    @font-face { font-family: "LTDB"; src: url("assets/fonts/lt_db.ttf") format("truetype"); }
+    @font-face { font-family: "LTEL"; src: url("assets/fonts/lt_el.ttf") format("truetype"); }
+    @font-face { font-family: "SS4"; src: url("assets/fonts/ss4.ttf") format("truetype"); }
+    @font-face { font-family: "LBI"; font-style: italic; src: url("assets/fonts/lbi.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
+    .n1-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .n1-f1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 40%); }
+    .n1-f2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 18%); }
+    .n1-seal { position: absolute; right: 96px; top: 84px; width: 84px; height: 84px; }
+    .n1-no { position: absolute; right: 100px; bottom: 80px; font-family: "LBI"; font-style: italic; font-size: 28px; letter-spacing: 2px; color: rgb(202 145 109 / 85%); }
+    #n1-img { transform-origin: 55% 40%; object-fit: cover; }
+    #n1-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 25%) 0%, transparent 25%, transparent 55%, rgb(8 6 5 / 80%) 100%); }
+    #n1-line { position: absolute; left: 120px; top: 700px; width: 150px; height: 14px; transform-origin: 0 50%; }
+    #n1-loc { position: absolute; left: 120px; top: 726px; font-family: "LTDB"; font-size: 40px; letter-spacing: 6px; color: #f2e9da; }
+    #n1-date { position: absolute; left: 122px; top: 784px; font-family: "LTEL"; font-size: 28px; letter-spacing: 3px; color: #cfc3b0; }
+    #n1-cap { position: absolute; left: 0; width: 1920px; top: 900px; text-align: center; font-family: "LTM"; font-size: 44px; letter-spacing: 3px; color: #f7f1e6; text-shadow: 0 2px 10px rgb(0 0 0 / 70%); }
+    #n1-who { position: absolute; left: 0; width: 1920px; top: 860px; text-align: center; font-family: "LTEL"; font-size: 28px; letter-spacing: 4px; color: #efc998; }
+  </style>
+  <div id="root" data-composition-id="k-news" data-width="1920" data-height="1080">
+    <img class="n1-bg" id="n1-img" src="assets/k2/b_lut.png" alt="" />
+    <div id="n1-shade"></div>
+    <img id="n1-line" src="assets/k2/st_line2.png" alt="" />
+    <div id="n1-loc">北京 · 人民大会堂</div>
+    <div id="n1-date">2022 年 10 月 23 日 · 二十届中央政治局常委与中外记者见面</div>
+    <div id="n1-who">主持人 · 原声</div>
+    <div id="n1-cap">现在，让我们以热烈的掌声，欢迎总书记和各位常委</div>
+    
+    <img class="n1-seal" id="n1-seal" src="assets/k2/seal.png" alt="白川政经" />
+    <div class="n1-no" data-layout-ignore>No. 08</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 5 }, 0);
+    tl.fromTo("#n1-img", { scale: 1.0 }, { scale: 1.06, duration: 5, ease: "none" }, 0);
+    tl.fromTo("#n1-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.4);
+    tl.fromTo("#n1-loc", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 0.6);
+    tl.fromTo("#n1-date", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0.9);
+    tl.fromTo(["#n1-who", "#n1-cap"], { opacity: 0 }, { opacity: 1, duration: 0.5 }, 1.4);
+    tl.fromTo("#n1-seal", { opacity: 0 }, { opacity: 0.92, duration: 0.8 }, 0.2);
+    window.__timelines["k-news"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "LTM"; src: url("assets/fonts/lt_m.ttf") format("truetype"); }
+    @font-face { font-family: "LTDB"; src: url("assets/fonts/lt_db.ttf") format("truetype"); }
+    @font-face { font-family: "LTEL"; src: url("assets/fonts/lt_el.ttf") format("truetype"); }
+    @font-face { font-family: "SS4"; src: url("assets/fonts/ss4.ttf") format("truetype"); }
+    @font-face { font-family: "LBI"; font-style: italic; src: url("assets/fonts/lbi.ttf") format("truetype"); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
+    .n5-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .n5-f1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 40%); }
+    .n5-f2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 18%); }
+    .n5-seal { position: absolute; right: 96px; top: 84px; width: 84px; height: 84px; }
+    .n5-no { position: absolute; right: 100px; bottom: 80px; font-family: "LBI"; font-style: italic; font-size: 28px; letter-spacing: 2px; color: rgb(202 145 109 / 85%); }
+    #n5-map { position: absolute; left: 150px; top: 90px; width: 1075px; opacity: 0.42; transform-origin: 70% 50%; }
+    .n5-m { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: #c8372b; box-shadow: 0 0 0 7px rgb(200 55 43 / 25%); }
+    .n5-l { position: absolute; width: 90px; font-family: "LTDB"; font-size: 32px; letter-spacing: 2px; color: #f2e6d2; }
+    #n5-kick { position: absolute; left: 1290px; top: 250px; font-family: "LTEL"; font-size: 30px; letter-spacing: 10px; color: #ca916d; }
+    #n5-title { position: absolute; left: 1282px; top: 300px; font-family: "ZHS"; font-size: 104px; line-height: 1.2; letter-spacing: 8px; color: #efc998; }
+    #n5-line { position: absolute; left: 1286px; top: 560px; width: 440px; height: 18px; transform-origin: 0 50%; }
+    #n5-body { position: absolute; left: 1290px; top: 610px; width: 520px; font-family: "LTM"; font-size: 34px; line-height: 1.7; letter-spacing: 3px; color: #e6d9c3; }
+    #n5-body b { font-family: "LTDB"; font-weight: normal; color: #efc998; }
+  </style>
+  <div id="root" data-composition-id="k-map" data-width="1920" data-height="1080">
+    <img class="n5-bg" src="assets/k2/bg.jpg" alt="" />
+    <img id="n5-map" src="assets/img/w_map_gold.png" alt="" />
+    <div class="n5-m" id="n5-m0" style="left:944px;top:424px"></div><div class="n5-m" id="n5-m1" style="left:988px;top:462px"></div><div class="n5-m" id="n5-m2" style="left:1059px;top:625px"></div><div class="n5-m" id="n5-m3" style="left:752px;top:663px"></div><div class="n5-m" id="n5-m4" style="left:883px;top:835px"></div><div class="n5-m" id="n5-m5" style="left:366px;top:352px"></div><div class="n5-l" id="n5-l0" style="left:985px;top:403px">北京</div><div class="n5-l" id="n5-l1" style="left:1030px;top:470px">天津</div><div class="n5-l" id="n5-l2" style="left:1100px;top:618px">上海</div><div class="n5-l" id="n5-l3" style="left:651px;top:656px">重庆</div><div class="n5-l" id="n5-l4" style="left:782px;top:828px">广东</div><div class="n5-l" id="n5-l5" style="left:407px;top:345px">新疆</div>
+    <div id="n5-kick">地方一把手</div>
+    <div id="n5-title">六个地方<br/>六把椅子</div>
+    <img id="n5-line" src="assets/k2/st_line2.png" alt="" />
+    <div id="n5-body">二十届政治局里，<br/>有 <b>六位</b> 委员同时是<br/>地方党委书记。</div>
+    <div class="n5-f1"></div><div class="n5-f2"></div>
+    <img class="n5-seal" id="n5-seal" src="assets/k2/seal.png" alt="白川政经" />
+    <div class="n5-no" data-layout-ignore>No. 08</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 5 }, 0);
+    tl.fromTo("#n5-map", { scale: 1.0, opacity: 0 }, { scale: 1.04, opacity: 0.42, duration: 5, ease: "none" }, 0);
+    tl.fromTo(".n5-m", { scale: 0 }, { scale: 1, duration: 0.4, stagger: 0.18, ease: "back.out(2)" }, 0.8);
+    tl.fromTo(".n5-l", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.18 }, 0.95);
+    tl.fromTo("#n5-kick", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.4);
+    tl.fromTo("#n5-title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.1, ease: "power2.out" }, 0.6);
+    tl.fromTo("#n5-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6 }, 1.4);
+    tl.fromTo("#n5-body", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 1.8);
+    tl.fromTo("#n5-seal", { opacity: 0 }, { opacity: 0.92, duration: 0.8 }, 0.2);
+    window.__timelines["k-map"] = tl;
+  </script>
+</template>
