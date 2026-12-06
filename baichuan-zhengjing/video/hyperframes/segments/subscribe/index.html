@@ -1,11 +1,12 @@
 <!doctype html>
 <!--
-  《白川政经》固定片段：点赞 · 订阅 · 开启小铃铛（每期复用）
+  《白川政经》固定片段：点赞 · 订阅 · 开启小铃铛（每期复用）v2
   时长 5.0s，按第 8 期开场老颜原声卡点：
     片段 0.00s = 整段开场旁白 181.55s（“如果你喜欢这期内容”前 0.1s）
     点赞 1.79s / 订阅 2.21s / 小铃铛 3.01s / 话音落 3.45s / 1.5s 停顿后切第一章
   每期只改变量：ep（期号）、like/sub/bell（三个关键词出现的秒数）。
   渲染：npx hyperframes render segments/subscribe --variables '{"ep":"09"}'
+  图标形状：Material Icons thumb_up / notifications（Apache-2.0），我方重新着色。
 -->
 <html lang="zh">
   <head>
@@ -13,81 +14,82 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      @font-face { font-family: "LTB"; src: url("assets/fonts/lt_b.ttf") format("truetype"); }
-      @font-face { font-family: "LTM"; src: url("assets/fonts/lt_m.ttf") format("truetype"); }
-      @font-face { font-family: "LTDB"; src: url("assets/fonts/lt_db.ttf") format("truetype"); }
+      @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
       @font-face { font-family: "LBI"; font-style: italic; src: url("assets/fonts/lbi.ttf") format("truetype"); }
       html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #120e0c; }
       #root { position: absolute; inset: 0; overflow: hidden; background: #120e0c; }
-      .s-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
-      #s-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgb(10 8 7 / 20%), rgb(10 8 7 / 70%) 78%); }
-      #s-glow { position: absolute; left: 460px; top: 400px; width: 1000px; height: 460px; background: radial-gradient(ellipse at 50% 50%, rgb(200 55 43 / 16%), transparent 65%); }
+      #s-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+      #s-light { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 520px at 50% 46%, rgb(239 201 152 / 9%), transparent 70%); }
+      #s-vig { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgb(6 4 3 / 78%) 100%); }
       .s-f1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 40%); }
       .s-f2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 18%); }
       #s-wm { position: absolute; right: 96px; top: 84px; width: 84px; height: 84px; opacity: 0.92; }
       #s-no { position: absolute; right: 100px; bottom: 80px; font-family: "LBI"; font-style: italic; font-size: 28px; letter-spacing: 2px; color: rgb(202 145 109 / 85%); }
 
-      #s-kick { position: absolute; left: 0; width: 1920px; top: 296px; text-align: center; font-family: "LTM"; font-size: 46px; letter-spacing: 12px; text-indent: 12px; color: #f6ead6; }
-      #s-kick-line { position: absolute; left: 840px; top: 374px; width: 240px; height: 1px; background: rgb(239 201 152 / 55%); transform-origin: 50% 50%; }
+      #s-kick { position: absolute; left: 0; width: 1920px; top: 268px; text-align: center; font-family: "ZHS"; font-size: 46px; letter-spacing: 16px; text-indent: 16px; color: #e9dcc6; text-shadow: 0 4px 18px rgb(0 0 0 / 70%); }
+      .s-hair { position: absolute; top: 297px; width: 150px; height: 1px; }
+      #s-hl { left: 516px; background: linear-gradient(90deg, transparent, rgb(239 201 152 / 60%)); transform-origin: 100% 50%; }
+      #s-hr { left: 1254px; background: linear-gradient(90deg, rgb(239 201 152 / 60%), transparent); transform-origin: 0 50%; }
 
-      .s-tile { position: absolute; top: 470px; width: 320px; height: 330px; }
-      #s-t1 { left: 420px; } #s-t2 { left: 800px; } #s-t3 { left: 1180px; }
-      .s-ring { position: absolute; left: 70px; top: 0; width: 180px; height: 180px; border-radius: 50%; border: 2px solid rgb(239 201 152 / 30%); }
-      .s-ring-on { position: absolute; left: 70px; top: 0; width: 180px; height: 180px; border-radius: 50%; border: 2px solid #efc998; box-shadow: 0 0 40px rgb(239 201 152 / 25%), inset 0 0 30px rgb(239 201 152 / 12%); opacity: 0; }
-      .s-ico { position: absolute; left: 110px; top: 40px; width: 100px; height: 100px; overflow: visible; }
-      .s-ico path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-      .s-ico .dim { stroke: rgb(239 201 152 / 38%); stroke-width: 4; }
-      .s-ico .lit { stroke: #efc998; stroke-width: 5; stroke-dasharray: 400; stroke-dashoffset: 400; }
-      .s-ico .fill { fill: rgb(202 145 109 / 35%); stroke: none; opacity: 0; }
-      #s-seal { position: absolute; left: 85px; top: 15px; width: 150px; height: 150px; opacity: 0; }
-      #s-seal-dim { position: absolute; left: 85px; top: 15px; width: 150px; height: 150px; opacity: 0.22; filter: grayscale(1) brightness(1.6); }
-      .s-lab { position: absolute; left: 0; width: 320px; top: 222px; text-align: center; font-family: "LTDB"; font-size: 44px; letter-spacing: 8px; text-indent: 8px; color: rgb(196 160 120); }
-      #s-lab3 { font-size: 40px; letter-spacing: 4px; text-indent: 4px; }
-      .s-ul { position: absolute; left: 50px; top: 282px; width: 220px; height: 34px; transform-origin: 0 50%; }
-      #s-btn { position: absolute; left: 30px; top: 208px; width: 260px; height: 86px; transform-origin: 0 50%; }
-      #s-lab2 { z-index: 2; }
+      .s-col { position: absolute; top: 420px; width: 360px; height: 330px; }
+      #s-c1 { left: 420px; } #s-c2 { left: 780px; } #s-c3 { left: 1140px; }
+      .s-div { position: absolute; top: 450px; width: 1px; height: 250px; background: linear-gradient(180deg, transparent, rgb(239 201 152 / 26%), transparent); transform-origin: 50% 50%; }
+      #s-d1 { left: 780px; } #s-d2 { left: 1140px; }
+      .s-floor { position: absolute; left: 95px; top: 172px; width: 170px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgb(0 0 0 / 70%), transparent 70%); }
+      .s-ico { position: absolute; left: 105px; top: 10px; width: 150px; height: 150px; overflow: visible; }
+      #s-i1 { filter: drop-shadow(0 16px 18px rgb(0 0 0 / 70%)) drop-shadow(0 0 26px rgb(200 55 43 / 30%)); }
+      #s-i3 { filter: drop-shadow(0 16px 18px rgb(0 0 0 / 70%)) drop-shadow(0 0 26px rgb(239 201 152 / 24%)); transform-origin: 50% 8%; }
+      #s-seal { position: absolute; left: 105px; top: 10px; width: 150px; height: 150px; filter: drop-shadow(0 16px 18px rgb(0 0 0 / 70%)) drop-shadow(0 0 26px rgb(200 55 43 / 26%)); }
+      .s-lab { position: absolute; left: 0; width: 360px; top: 222px; text-align: center; font-family: "ZHS"; font-size: 58px; letter-spacing: 10px; text-indent: 10px; color: rgb(190 160 126); text-shadow: 0 6px 20px rgb(0 0 0 / 75%); }
+      #s-lab3 { font-size: 50px; letter-spacing: 6px; text-indent: 6px; top: 228px; }
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="subscribe" data-start="0" data-duration="5" data-width="1920" data-height="1080"
       data-composition-variables='[{"id":"ep","type":"string","label":"期号","default":"08"},{"id":"like","type":"number","label":"点赞 出现秒数","default":1.79},{"id":"sub","type":"number","label":"订阅 出现秒数","default":2.21},{"id":"bell","type":"number","label":"小铃铛 出现秒数","default":3.01}]'>
-      <img class="s-bg" id="s-bg" src="assets/k2/bg.jpg" alt="" />
-      <div id="s-shade"></div>
-      <div id="s-glow"></div>
+      <img id="s-bg" src="assets/k2/bg.jpg" alt="" />
+      <div id="s-light"></div>
+      <div id="s-vig"></div>
 
       <div id="s-kick">如果你喜欢这期内容</div>
-      <div id="s-kick-line"></div>
+      <div class="s-hair" id="s-hl"></div><div class="s-hair" id="s-hr"></div>
 
-      <div class="s-tile" id="s-t1">
-        <div class="s-ring"></div><div class="s-ring-on" id="s-r1"></div>
-        <svg class="s-ico" id="s-i1" viewBox="0 0 100 100">
-          <path class="fill" id="s-f1" d="M 30 46 L 46 16 C 52 10 60 14 58 24 L 55 40 L 80 40 C 88 40 92 47 89 54 L 80 80 C 78 86 73 88 68 88 L 30 88 Z" />
-          <path class="dim" d="M 12 46 L 28 46 L 28 88 L 12 88 Z M 30 46 L 46 16 C 52 10 60 14 58 24 L 55 40 L 80 40 C 88 40 92 47 89 54 L 80 80 C 78 86 73 88 68 88 L 30 88" />
-          <path class="lit" id="s-p1" d="M 12 46 L 28 46 L 28 88 L 12 88 Z M 30 46 L 46 16 C 52 10 60 14 58 24 L 55 40 L 80 40 C 88 40 92 47 89 54 L 80 80 C 78 86 73 88 68 88 L 30 88" />
+      <div class="s-div" id="s-d1"></div><div class="s-div" id="s-d2"></div>
+
+      <div class="s-col" id="s-c1">
+        <div class="s-floor"></div>
+        <svg class="s-ico" id="s-i1" viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="g-red" x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stop-color="#e2493a" />
+              <stop offset="0.55" stop-color="#b52c22" />
+              <stop offset="1" stop-color="#6e1812" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#g-red)" d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z" />
         </svg>
         <div class="s-lab" id="s-lab1">点赞</div>
-        <img class="s-ul" id="s-ul1" src="assets/k2/st_line1.png" alt="" />
       </div>
 
-      <div class="s-tile" id="s-t2">
-        <div class="s-ring"></div><div class="s-ring-on" id="s-r2"></div>
+      <div class="s-col" id="s-c2">
+        <div class="s-floor"></div>
         <img id="s-seal" src="assets/k2/seal.png" alt="白川政经" />
-        <img id="s-btn" src="assets/k2/st_block.png" alt="" />
         <div class="s-lab" id="s-lab2">订阅</div>
       </div>
 
-      <div class="s-tile" id="s-t3">
-        <div class="s-ring"></div><div class="s-ring-on" id="s-r3"></div>
-        <svg class="s-ico" id="s-i3" viewBox="0 0 100 100">
-          <path class="fill" id="s-f3" d="M 50 12 C 32 12 24 26 24 42 L 24 62 L 14 76 L 86 76 L 76 62 L 76 42 C 76 26 68 12 50 12 Z" />
-          <path class="dim" d="M 50 12 C 32 12 24 26 24 42 L 24 62 L 14 76 L 86 76 L 76 62 L 76 42 C 76 26 68 12 50 12 Z M 40 84 C 42 92 58 92 60 84 M 50 4 L 50 12" />
-          <path class="lit" id="s-p3" d="M 50 12 C 32 12 24 26 24 42 L 24 62 L 14 76 L 86 76 L 76 62 L 76 42 C 76 26 68 12 50 12 Z M 40 84 C 42 92 58 92 60 84 M 50 4 L 50 12" />
-        </svg>
-        <svg class="s-ico" id="s-waves" viewBox="0 0 100 100">
-          <path class="lit" id="s-w1" d="M 6 30 C 0 40 0 52 6 62 M 94 30 C 100 40 100 52 94 62" />
+      <div class="s-col" id="s-c3">
+        <div class="s-floor"></div>
+        <svg class="s-ico" id="s-i3" viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="g-gold" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0" stop-color="#fbe6c2" />
+              <stop offset="0.5" stop-color="#e2b884" />
+              <stop offset="1" stop-color="#9c6c48" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#g-gold)" d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" />
         </svg>
         <div class="s-lab" id="s-lab3">开启小铃铛</div>
-        <img class="s-ul" id="s-ul3" src="assets/k2/st_line2.png" alt="" />
       </div>
 
       <div class="s-f1"></div><div class="s-f2"></div>
@@ -100,44 +102,38 @@
         (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {});
       document.getElementById("s-no").textContent = "No. " + v.ep;
       const L = Number(v.like), S = Number(v.sub), B = Number(v.bell);
+      const DIM = "rgb(190 160 126)";
       const tl = gsap.timeline({ paused: true });
       tl.to({}, { duration: 5 }, 0);
       tl.fromTo("#s-bg", { scale: 1.06 }, { scale: 1.0, duration: 5, ease: "none" }, 0);
-      tl.fromTo("#s-glow", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 0);
+      tl.fromTo("#s-light", { opacity: 0 }, { opacity: 1, duration: 1.4, ease: "power1.out" }, 0);
       // 引子
-      tl.fromTo("#s-kick", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.08);
-      tl.fromTo("#s-kick-line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power3.inOut" }, 0.3);
-      tl.fromTo(".s-tile", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.12, ease: "power2.out" }, 0.45);
-      // 点赞
-      tl.fromTo("#s-p1", { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, L - 0.06);
-      tl.fromTo("#s-f1", { opacity: 0 }, { opacity: 1, duration: 0.25 }, L + 0.1);
-      tl.fromTo("#s-i1", { scale: 1, rotation: 0 }, { scale: 1.16, rotation: -10, duration: 0.16, ease: "power2.out" }, L);
-      tl.fromTo("#s-i1", { scale: 1.16, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)", immediateRender: false }, L + 0.16);
-      tl.fromTo("#s-r1", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, L);
-      tl.fromTo("#s-lab1", { color: "rgb(196 160 120)" }, { color: "#efc998", duration: 0.2 }, L);
-      tl.fromTo("#s-ul1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power3.out" }, L + 0.05);
-      // 订阅：印章盖下 + 红笔刷按钮
-      tl.fromTo("#s-seal", { opacity: 0, scale: 1.45, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.18, ease: "power3.in" }, S - 0.12);
-      tl.fromTo("#s-t2", { y: 0 }, { y: 5, duration: 0.05, ease: "none", immediateRender: false }, S + 0.06);
-      tl.fromTo("#s-t2", { y: 5 }, { y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, S + 0.11);
-      tl.fromTo("#s-r2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, S);
-      tl.fromTo("#s-btn", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, S);
-      tl.fromTo("#s-lab2", { color: "rgb(196 160 120)" }, { color: "#fbf1e2", duration: 0.12 }, S);
-      // 小铃铛：描线 + 摇铃 + 声波
-      tl.fromTo("#s-p3", { strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, B - 0.06);
-      tl.fromTo("#s-f3", { opacity: 0 }, { opacity: 1, duration: 0.25 }, B + 0.1);
-      tl.fromTo("#s-r3", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power2.out" }, B);
-      const rings = [16, -14, 11, -8, 5, -2, 0];
-      rings.forEach((deg, i) => {
-        const from = i === 0 ? 0 : rings[i - 1];
-        tl.fromTo("#s-i3", { rotation: from }, { rotation: deg, duration: 0.09, ease: "sine.inOut", immediateRender: i === 0 }, B + i * 0.09);
+      tl.fromTo("#s-kick", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.08);
+      tl.fromTo("#s-hl, #s-hr", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power3.inOut" }, 0.3);
+      tl.fromTo(".s-div", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.inOut" }, 0.5);
+      // 三项先以暗态浮现
+      tl.fromTo(".s-col", { opacity: 0, y: 22 }, { opacity: 0.3, y: 0, duration: 0.55, stagger: 0.1, ease: "power2.out" }, 0.45);
+      // 点赞：红色实心，抬起回落
+      tl.fromTo("#s-c1", { opacity: 0.3 }, { opacity: 1, duration: 0.18, immediateRender: false }, L - 0.04);
+      tl.fromTo("#s-i1", { scale: 1, rotation: 0, y: 0 }, { scale: 1.1, rotation: -8, y: -8, duration: 0.16, ease: "power2.out" }, L);
+      tl.fromTo("#s-i1", { scale: 1.1, rotation: -8, y: -8 }, { scale: 1, rotation: 0, y: 0, duration: 0.5, ease: "back.out(2)", immediateRender: false }, L + 0.16);
+      tl.fromTo("#s-lab1", { color: DIM }, { color: "#f1e4cc", duration: 0.25 }, L);
+      // 订阅：印章盖下
+      tl.fromTo("#s-c2", { opacity: 0.3 }, { opacity: 1, duration: 0.1, immediateRender: false }, S - 0.12);
+      tl.fromTo("#s-seal", { opacity: 0 }, { opacity: 1, duration: 0.06 }, S - 0.12);
+      tl.fromTo("#s-seal", { scale: 1.4, rotation: -9, y: -20 }, { scale: 1, rotation: -3, y: 0, duration: 0.18, ease: "power3.in" }, S - 0.12);
+      tl.fromTo("#s-c2", { y: 0 }, { y: 5, duration: 0.05, ease: "none", immediateRender: false }, S + 0.06);
+      tl.fromTo("#s-c2", { y: 5 }, { y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, S + 0.11);
+      tl.fromTo("#s-lab2", { color: DIM }, { color: "#f1e4cc", duration: 0.25 }, S);
+      // 小铃铛：金色实心，摇铃
+      tl.fromTo("#s-c3", { opacity: 0.3 }, { opacity: 1, duration: 0.18, immediateRender: false }, B - 0.04);
+      const sw = [14, -12, 9, -6, 3.5, -1.5, 0];
+      sw.forEach((deg, i) => {
+        tl.fromTo("#s-i3", { rotation: i === 0 ? 0 : sw[i - 1] }, { rotation: deg, duration: 0.1, ease: "sine.inOut", immediateRender: i === 0 }, B + i * 0.1);
       });
-      tl.fromTo("#s-w1", { strokeDashoffset: 400, opacity: 1 }, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, B + 0.05);
-      tl.fromTo("#s-waves", { scale: 1, opacity: 1 }, { scale: 1.25, opacity: 0, duration: 0.6, ease: "power1.out" }, B + 0.4);
-      tl.fromTo("#s-lab3", { color: "rgb(196 160 120)" }, { color: "#efc998", duration: 0.2 }, B);
-      tl.fromTo("#s-ul3", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, B + 0.05);
-      // 收尾：整组轻微后退，留给下一场
-      tl.fromTo("#s-t1, #s-t2, #s-t3, #s-kick", { scale: 1 }, { scale: 0.985, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 3.8);
+      tl.fromTo("#s-lab3", { color: DIM }, { color: "#f1e4cc", duration: 0.25 }, B);
+      // 收尾：整组极轻微推远
+      tl.fromTo("#s-c1, #s-c2, #s-c3, #s-kick", { scale: 1 }, { scale: 0.985, duration: 1.2, ease: "power1.inOut", immediateRender: false }, 3.8);
       window.__timelines["subscribe"] = tl;
     </script>
   </body>
