@@ -1,0 +1,61 @@
+<!-- 主风格 · 镜头 3：二十四把椅子（结构图） -->
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "NSerif"; font-weight: 400; src: url("assets/fonts/noto-serif-sc-chinese-simplified-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "NSerif"; font-weight: 600; src: url("assets/fonts/noto-serif-sc-chinese-simplified-600-normal.woff2") format("woff2"); }
+    .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .grain { position: absolute; left: -60px; top: -40px; width: 2100px; height: 1200px; opacity: 0.5; mix-blend-mode: overlay; }
+    .frame1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 45%); }
+    .frame2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 22%); }
+    .mark { position: absolute; left: 96px; bottom: 82px; font-family: "NSerif"; font-weight: 400; font-size: 28px; letter-spacing: 8px; color: rgb(239 201 152 / 70%); }
+    .mark2 { position: absolute; right: 96px; bottom: 82px; font-family: "Playfair Display", serif; font-style: italic; font-size: 28px; letter-spacing: 3px; color: rgb(202 145 109 / 85%); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #3a0e0c; }
+    #w3-hall { opacity: 0.16; mix-blend-mode: soft-light; }
+    #w3-title { position: absolute; left: 0; width: 1920px; top: 120px; text-align: center; font-family: "ZHS"; font-size: 96px; letter-spacing: 16px; text-indent: 16px; color: #efc998; }
+    #w3-tsub { position: absolute; left: 0; width: 1920px; top: 250px; text-align: center; font-family: "NSerif"; font-weight: 400; font-size: 30px; letter-spacing: 10px; text-indent: 10px; color: #ca916d; }
+    .w3-s { position: absolute; width: 44px; height: 44px; border-radius: 50%; }
+    .w3-s.in { background: #efc998; box-shadow: 0 0 18px rgb(239 201 152 / 35%); }
+    .w3-s.out { border: 2px solid rgb(239 201 152 / 75%); }
+    #w3-chen { background: #efc998; border-color: #efc998; box-shadow: 0 0 0 10px rgb(239 201 152 / 18%), 0 0 30px rgb(239 201 152 / 60%); }
+    #w3-table { position: absolute; left: 800px; top: 770px; width: 320px; height: 2px; background: #ca916d; transform-origin: 50% 50%; }
+    #w3-tl { position: absolute; left: 0; width: 1920px; top: 790px; text-align: center; font-family: "NSerif"; font-weight: 600; font-size: 28px; letter-spacing: 10px; text-indent: 10px; color: #ca916d; }
+    #w3-cl { position: absolute; left: 1269px; top: 434px; font-family: "NSerif"; font-weight: 600; font-size: 30px; letter-spacing: 4px; color: #efc998; white-space: nowrap; }
+    #w3-cl span { display: block; font-weight: 400; font-size: 28px; color: #ca916d; }
+    #w3-nums { position: absolute; left: 0; width: 1920px; top: 880px; display: flex; justify-content: center; gap: 120px; }
+    .w3-n { text-align: center; }
+    .w3-n b { display: block; font-family: "Playfair Display", serif; font-weight: 400; font-size: 72px; line-height: 1; color: #efc998; }
+    .w3-n i { font-style: normal; font-family: "NSerif"; font-size: 28px; letter-spacing: 6px; color: #ca916d; }
+  </style>
+  <div id="root" data-composition-id="w-seats" data-width="1920" data-height="1080">
+    <img class="bg" src="assets/img/w_bg.jpg" alt="" />
+    <img class="bg" id="w3-hall" src="assets/img/w_hall_duo.jpg" alt="" />
+    <div class="frame1"></div><div class="frame2"></div>
+    <div id="w3-title">二十四把椅子</div>
+    <div id="w3-tsub">内圈七席为政治局常委</div>
+    <div class="w3-s in" style="left:714px;top:727px"></div><div class="w3-s in" style="left:758px;top:635px"></div><div class="w3-s in" style="left:838px;top:571px"></div><div class="w3-s in" style="left:938px;top:548px"></div><div class="w3-s in" style="left:1038px;top:571px"></div><div class="w3-s in" style="left:1118px;top:635px"></div><div class="w3-s in" style="left:1162px;top:727px"></div><div class="w3-s out" style="left:540px;top:741px"></div><div class="w3-s out" style="left:553px;top:669px"></div><div class="w3-s out" style="left:580px;top:600px"></div><div class="w3-s out" style="left:619px;top:537px"></div><div class="w3-s out" style="left:669px;top:482px"></div><div class="w3-s out" style="left:727px;top:438px"></div><div class="w3-s out" style="left:794px;top:405px"></div><div class="w3-s out" style="left:865px;top:385px"></div><div class="w3-s out" style="left:938px;top:378px"></div><div class="w3-s out" style="left:1011px;top:385px"></div><div class="w3-s out" style="left:1082px;top:405px"></div><div class="w3-s out" style="left:1149px;top:438px"></div><div class="w3-s out" id="w3-chen" style="left:1207px;top:482px"></div><div class="w3-s out" style="left:1257px;top:537px"></div><div class="w3-s out" style="left:1296px;top:600px"></div><div class="w3-s out" style="left:1323px;top:669px"></div><div class="w3-s out" style="left:1336px;top:741px"></div>
+    <div id="w3-table"></div>
+    <div id="w3-tl">中共中央政治局</div>
+    <div id="w3-cl">陈吉宁<span>上海</span></div>
+    <div id="w3-nums">
+      <div class="w3-n" id="w3-n1"><b>205</b><i>中央委员</i></div>
+      <div class="w3-n" id="w3-n2"><b>24</b><i>政治局委员</i></div>
+      <div class="w3-n" id="w3-n3"><b>7</b><i>政治局常委</i></div>
+    </div>
+    <img class="grain" id="w3-grain" src="assets/img/w_grain.png" alt="" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 6 }, 0);
+    tl.fromTo("#w3-title", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.2, ease: "power2.out" }, 0.2);
+    tl.fromTo("#w3-tsub", { opacity: 0 }, { opacity: 1, duration: 1.0 }, 0.8);
+    tl.fromTo("#w3-table", { scaleX: 0 }, { scaleX: 1, duration: 1.0, ease: "power2.inOut" }, 0.6);
+    tl.fromTo("#w3-tl", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.0);
+    tl.fromTo(".w3-s.out", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 1.0);
+    tl.fromTo(".w3-s.in", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" }, 1.6);
+    tl.fromTo("#w3-cl", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.8, ease: "power2.out" }, 2.8);
+    tl.fromTo(".w3-n", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.25, ease: "power2.out" }, 3.0);
+    tl.fromTo("#w3-grain", { x: 0, y: 0 }, { x: 60, y: 36, duration: 6, ease: "steps(144)" }, 0);
+    window.__timelines["w-seats"] = tl;
+  </script>
+</template>

@@ -1,0 +1,88 @@
+<!-- 主风格 · 镜头 1：章节标题卡（酒红 + 淡金，参考隋唐纹样配色） -->
+<template>
+  <style>
+    @font-face { font-family: "ZHS"; src: url("assets/fonts/zhs.ttf") format("truetype"); }
+    @font-face { font-family: "NSerif"; font-weight: 400; src: url("assets/fonts/noto-serif-sc-chinese-simplified-400-normal.woff2") format("woff2"); }
+    @font-face { font-family: "NSerif"; font-weight: 600; src: url("assets/fonts/noto-serif-sc-chinese-simplified-600-normal.woff2") format("woff2"); }
+    .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .grain { position: absolute; left: -60px; top: -40px; width: 2100px; height: 1200px; opacity: 0.5; mix-blend-mode: overlay; }
+    .frame1 { position: absolute; left: 44px; top: 44px; right: 44px; bottom: 44px; border: 1px solid rgb(239 201 152 / 45%); }
+    .frame2 { position: absolute; left: 54px; top: 54px; right: 54px; bottom: 54px; border: 1px solid rgb(239 201 152 / 22%); }
+    .mark { position: absolute; left: 96px; bottom: 82px; font-family: "NSerif"; font-weight: 400; font-size: 28px; letter-spacing: 8px; color: rgb(239 201 152 / 70%); }
+    .mark2 { position: absolute; right: 96px; bottom: 82px; font-family: "Playfair Display", serif; font-style: italic; font-size: 28px; letter-spacing: 3px; color: rgb(202 145 109 / 85%); }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #3a0e0c; }
+    #w1-hall { opacity: 0.2; mix-blend-mode: soft-light; transform-origin: 50% 40%; }
+    #w1-ros { position: absolute; left: 560px; top: 140px; width: 800px; height: 800px; opacity: 0.16; transform-origin: 50% 50%; }
+    #w1-ros path, #w1-ros circle { fill: none; stroke: #efc998; stroke-width: 2; }
+    #w1-kick { position: absolute; left: 0; width: 1920px; top: 368px; text-align: center; font-family: "NSerif"; font-weight: 600; font-size: 34px; letter-spacing: 22px; text-indent: 22px; color: #ca916d; }
+    .w1-hl { position: absolute; top: 390px; width: 220px; height: 1px; background: #ca916d; }
+    #w1-hl1 { left: 590px; transform-origin: 100% 50%; }
+    #w1-hl2 { left: 1110px; transform-origin: 0 50%; }
+    #w1-title { position: absolute; left: 0; width: 1920px; top: 440px; text-align: center; font-family: "ZHS"; font-size: 168px; line-height: 1.1; letter-spacing: 14px; text-indent: 14px; color: #efc998; text-shadow: 0 6px 30px rgb(20 4 4 / 55%); }
+    #w1-sub { position: absolute; left: 0; width: 1920px; top: 680px; text-align: center; font-family: "Playfair Display", serif; font-size: 30px; letter-spacing: 14px; text-indent: 14px; color: #ca916d; }
+    #w1-sheen { position: absolute; left: 0; top: 430px; width: 360px; height: 230px; background: linear-gradient(100deg, transparent, rgb(255 236 200 / 30%), transparent); mix-blend-mode: overlay; }
+  </style>
+  <div id="root" data-composition-id="w-title" data-width="1920" data-height="1080">
+    <img class="bg" id="w1-bg" src="assets/img/w_bg.jpg" alt="" />
+    <img class="bg" id="w1-hall" src="assets/img/w_hall_duo.jpg" alt="" />
+    <svg id="w1-ros" viewBox="560 140 800 800">
+        <path transform="rotate(0.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(45.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(90.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(135.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(180.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(225.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(270.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(315.00 960 540)" d="M 960 480 C 1030 413.5, 1002.0 310, 960 290 C 918.0 310, 890 413.5, 960 480 Z"/>
+        <path transform="rotate(11.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(33.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(56.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(78.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(101.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(123.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(146.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(168.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(191.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(213.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(236.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(258.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(281.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(303.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(326.25 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(348.75 960 540)" d="M 960 390 C 1000 327.0, 984.0 230, 960 210 C 936.0 230, 920 327.0, 960 390 Z"/>
+        <path transform="rotate(0.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(45.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(90.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(135.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(180.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(225.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(270.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <path transform="rotate(315.00 960 540)" d="M 960 520 C 1000 488.5, 984.0 450, 960 430 C 936.0 450, 920 488.5, 960 520 Z"/>
+        <circle cx="960" cy="540" r="360"/><circle cx="960" cy="540" r="372"/><circle cx="960" cy="540" r="34"/>
+    </svg>
+    <div class="frame1"></div><div class="frame2"></div>
+    <div id="w1-kick">第一章</div>
+    <div id="w1-hl1" class="w1-hl"></div><div id="w1-hl2" class="w1-hl"></div>
+    <div id="w1-title">中国真正的董事会</div>
+    <div id="w1-sheen"></div>
+    <div id="w1-sub">THE REAL BOARD OF CHINA</div>
+    <div class="mark">白川政经</div>
+    <div class="mark2">No. 08</div>
+    <img class="grain" id="w1-grain" src="assets/img/w_grain.png" alt="" />
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 6 }, 0);
+    tl.fromTo("#w1-hall", { scale: 1.1 }, { scale: 1.0, duration: 6, ease: "none" }, 0);
+    tl.fromTo("#w1-ros", { rotation: -6, opacity: 0 }, { rotation: 4, opacity: 0.16, duration: 6, ease: "none" }, 0);
+    tl.fromTo("#w1-kick", { opacity: 0 }, { opacity: 1, duration: 1.0, ease: "power1.out" }, 0.4);
+    tl.fromTo(".w1-hl", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, 0.5);
+    tl.fromTo("#w1-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 1.6, ease: "power2.out" }, 0.9);
+    tl.fromTo("#w1-sheen", { x: 300 }, { x: 1300, duration: 1.6, ease: "power1.inOut" }, 2.3);
+    tl.fromTo("#w1-sheen", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.3);
+    tl.to("#w1-sheen", { opacity: 0, duration: 0.3 }, 3.6);
+    tl.fromTo("#w1-sub", { opacity: 0 }, { opacity: 1, duration: 1.2 }, 1.8);
+    tl.fromTo("#w1-grain", { x: 0, y: 0 }, { x: 60, y: 36, duration: 6, ease: "steps(144)" }, 0);
+    window.__timelines["w-title"] = tl;
+  </script>
+</template>
