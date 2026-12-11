@@ -15,6 +15,7 @@
 7. 默认配音：Fish Audio 声音“白川政经-老颜-1120”，只出 WAV。
 8. **省 API 成本**：只有封面用 OpenAI 生图；视频里的画面（纹理、调色、图表、地图、字卡、动画）一律用我自己的代码（PIL/ffmpeg/HyperFrames）做，不调用付费生成 API。
 9. 视频参考片段放在私有仓库 `JosieS601/baichuan-video-refs`（不放公开仓库），分析结论写在那边的 `NOTES.md`。
+10. **视频画面硬规定**（2026-12-11 用户定）：同一张图、同一段影片、同一张图卡一期只出现一次；画面不加期号 No.XX；小字出处只放关键几处；LUT 20%；照片动法轮换（推近、拉远、平移、滑入）。用户提过的意见优先于任何修改清单，时间不够先问用户，不能自己跳过。
 
 工具：`.claude/skills/laoyan-voice/`（配音）、`baichuan-zhengjing/thumbnails/`（封面：`STYLE_GUIDE.md` 风格库与流程，`openai_gen.py` 生图，`finish/title.js` 排标题，`finish/finish.py` 降噪+2160P）。
 音频、照片、字体文件、文稿都不进公开仓库（已 gitignore）。
