@@ -30,7 +30,7 @@ voice_state.json 丢了（容器重建）也没关系：脚本会按标题在账
 ## 念文稿
 
 ```
-python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed 1.0] [--model s2.1-pro]
+python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed 0.95] [--model s2.1-pro]
 ```
 
 - 支持 MiniMax 的停顿写法 `<#0.8#>`：在标记处插入精确的 0.8 秒静音（每段首尾的静音会先裁掉，所以停顿就是标记写的秒数）。用户的文稿通常带这种标记，原样保留即可。
@@ -51,3 +51,9 @@ python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed
 ## 隐私（重要）
 
 这个仓库 `josies601.github.io` 是**公开的** GitHub Pages 网站。`baichuan-zhengjing/voice/.gitignore` 已排除所有音频、`samples/`、`output/` 和 `voice_state.json`。提交前必须 `git status` 确认没有任何音频文件被加入。老颜的声音模型保持 `private`，不要改成 public/unlist。克隆和使用老颜的声音应当得到老颜本人同意。
+
+## 频道主定的配音规则（2026-12-11，从第 10 期起）
+
+- **语速 0.95**（脚本默认值已改）。第 9 期用 1.0，频道主觉得偏快。
+- **多音字**：每次配音会在输出文件夹生成 `polyphone_report.txt`，列出所有常见多音字和上下文。配音前逐条看，AI 可能读错的加进 `pronunciation.tsv`（用同音字替换，例如“调到”→“掉到”）。配完再抽听这些位置。
+- **音质**：老颜的克隆声音发闷（4 kHz 以上比中频低近 20 dB）。成片前要做降噪 + 均衡（方案 B/C 等频道主选定后写在这里）。根本办法是让老颜在安静房间重录 1–3 分钟 WAV 样音再克隆。

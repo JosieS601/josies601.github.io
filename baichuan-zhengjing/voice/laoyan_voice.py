@@ -211,6 +211,19 @@ def apply_pronunciation(text: str) -> str:
     return text
 
 
+# 容易读错的多音字：合成前把出现的位置列出来，人工确认后再配音（结果写进 polyphone_report.txt）。
+POLYPHONES = "调重行长还曾处降朝薄单解仇区查任乐会弹系角说率藏度传难相将便省数种"
+
+
+def polyphone_report(text: str) -> str:
+    out = []
+    for i, ch in enumerate(text):
+        if ch in POLYPHONES:
+            ctx = text[max(0, i - 8): i + 9].replace("\n", " ")
+            out.append(f"{ch}\t…{ctx}…")
+    return "\n".join(out)
+
+
 def split_chunks(text: str, limit: int) -> list[str]:
     """按段落、再按句号切块，每块不超过 limit 字，保证不在句子中间断开。"""
     chunks: list[str] = []
@@ -265,6 +278,13 @@ def cmd_speak(args) -> None:
     if not script.exists():
         sys.exit(f"找不到文稿：{script}")
     text = apply_pronunciation(clean_script(script.read_text("utf-8")))
+    rep_dir = OUTPUT / (args.name or script.stem)
+    try:
+        rep_dir.mkdir(parents=True, exist_ok=True)
+        (rep_dir / "polyphone_report.txt").write_text(polyphone_report(text), "utf-8")
+        print(f"多音字清单：{rep_dir / 'polyphone_report.txt'}（配音前逐条看，读错的加进 pronunciation.tsv）")
+    except Exception as e:  # 清单只是提示，不影响配音
+        print("多音字清单没写成：", e)
     plan = build_plan(text, args.chunk, args.gap)  # [(文字, 之后停顿秒数)]
     if not plan:
         sys.exit("文稿是空的。")
@@ -375,7 +395,7 @@ def main() -> None:
     s.add_argument("--name", help="输出文件夹名，默认用文稿文件名")
     s.add_argument("--voice", help="声音模型名，默认用第一个克隆的")
     s.add_argument("--model", default=DEFAULT_MODEL, help="s2.1-pro（默认）/ s2-pro / s1")
-    s.add_argument("--speed", type=float, default=1.0, help="语速 0.5–2.0")
+    s.add_argument("--speed", type=float, default=0.95, help="语速 0.5–2.0；频道主 2026-12-11 定为 0.95（第 9 期用的是 1.0，偏快）")
     s.add_argument("--chunk", type=int, default=300, help="每段最多字数，默认 300")
     s.add_argument("--gap", type=float, default=0.35, help="段间停顿秒数")
     s.add_argument("--temperature", type=float, default=0.7)
