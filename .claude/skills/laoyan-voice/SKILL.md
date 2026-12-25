@@ -23,24 +23,24 @@ description: 《白川政经》长视频项目的配音技能：用 Fish Audio �
 
 可以并存多个老颜声音（不同语气各克隆一个）：`clone --only <样本名> --title <名字>`，`speak/status --voice <名字>` 选择；不写 `--voice` 用第一个克隆的。`transcribe` 用 Fish Audio 语音识别给样本生成逐字稿，克隆前先跑它。
 
-已有声音：`白川政经-老颜-1120`（51 秒录音，**用户选定的默认声音，以后都用它**）、`白川政经-老颜-minimax`（13 秒录音，备用）。
+已有声音：`白川政经-老颜-1120`（51 秒录音，第 11 期之前的默认声音）、`白川政经-老颜-minimax`（13 秒录音，备用）。
 
 voice_state.json 丢了（容器重建）也没关系：脚本会按标题在账号里找回模型，不要重复 clone。
 
 ## 念文稿
 
 ```
-python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed 0.95] [--model s2.1-pro]
+python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--style 语气指示]
 ```
 
 - 支持 MiniMax 的停顿写法 `<#0.8#>`：在标记处插入精确的 0.8 秒静音（每段首尾的静音会先裁掉，所以停顿就是标记写的秒数）。用户的文稿通常带这种标记，原样保留即可。
 - 文稿存到 `baichuan-zhengjing/scripts/<名字>.txt`（该目录已被 gitignore，发布前不进公开仓库）。
 - 会自动去掉 Markdown 记号和 `【画面：…】`、`[B-roll]` 这类方括号备注，只念正文。
-- 按句子切成每段 ≤300 字分别合成，段间 0.35 秒停顿，再拼接并统一到 -16 LUFS。
+- 按句子切成每段 ≤300 字分别合成，段间 0.35 秒停顿，再拼接，只调音量到约 -17 LUFS。
 - 输出：`baichuan-zhengjing/voice/output/<文稿名>/<文稿名>_老颜.wav` 和 `.mp3`；分段编号在 `chunks.txt`。
 - 中途断了重跑同一条命令，已完成的段会跳过。
 - 某几段念得不好：`--redo 3,7` 只重做那几段。
-- 多音字、缩写、数字读错：加到 `baichuan-zhengjing/voice/pronunciation.tsv`（原文<TAB>念法），再 `--redo` 对应段。
+- 多音字、缩写、数字读错：加到 `baichuan-zhengjing/voice/phonemes.tsv`（词<TAB>拼音声调或英文 IPA），再 `--redo` 对应段。
 
 做完先用 Fish Audio 语音识别把成品反听一遍，和原稿逐字对比，再用 SendUserFile 把 MP3（试听）和 WAV（剪辑用）发给用户。
 
@@ -52,7 +52,16 @@ python3 baichuan-zhengjing/voice/laoyan_voice.py speak <文稿.txt|.md> [--speed
 
 这个仓库 `josies601.github.io` 是**公开的** GitHub Pages 网站。`baichuan-zhengjing/voice/.gitignore` 已排除所有音频、`samples/`、`output/` 和 `voice_state.json`。提交前必须 `git status` 确认没有任何音频文件被加入。老颜的声音模型保持 `private`，不要改成 public/unlist。克隆和使用老颜的声音应当得到老颜本人同意。
 
-## 频道主定的配音规则（2026-12-11，从第 10 期起）
+## 频道主定的配音规则（2026-12-25 更新，优先于下面的旧规则）
+
+- **默认声音**：`北京的意志-老颜-1225`（频道已改名「北京的意志」）。模型 `s3-pro`。
+- **语速参数保持 1.0**：改这个参数会拉伸声音，嗓音变毛糙，连 1.05 都会。快慢用 `--style` 的文字调。目标约每秒 4.8–4.9 个字。
+- **语气**：默认 `STYLE`，有起伏但不要戏剧腔。关键词可用 `<emphasis>词</emphasis>`，一句最多一处。
+- **后期**：只滤低频、调音量、限峰值。不要加压缩、均衡、动态 loudnorm。
+- **读音**：多音字和英文缩写写进 `phonemes.tsv`，长词优先。不要再用同音字替换（“调到→掉到”曾把“下调到”也改错）。
+- 语音识别听不出声调。改过读音的字要看音高走向，或请频道主听。
+
+## 旧规则（2026-12-11，第 10 期用，仅供参考）
 
 - **语速 0.95**（脚本默认值已改）。第 9 期用 1.0，频道主觉得偏快。
 - **多音字**：每次配音会在输出文件夹生成 `polyphone_report.txt`，列出所有常见多音字和上下文。配音前逐条看，AI 可能读错的加进 `pronunciation.tsv`（用同音字替换，例如“调到”→“掉到”）。配完再抽听这些位置。

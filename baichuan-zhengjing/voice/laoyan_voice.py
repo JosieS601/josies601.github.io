@@ -32,9 +32,10 @@ PREPARED = SAMPLES / "prepared"
 OUTPUT = HERE / "output"
 STATE_FILE = HERE / "voice_state.json"
 PRON_FILE = HERE / "pronunciation.tsv"
+PHONEME_FILE = PRON_FILE.with_name("phonemes.tsv")
 
-VOICE_TITLE = "白川政经-老颜-1120"  # 默认声音（用户选定）
-DEFAULT_MODEL = "s2.1-pro"
+VOICE_TITLE = "北京的意志-老颜-1225"  # 默认声音（频道主 2026-12-25 选定，旧默认是 白川政经-老颜-1120）
+DEFAULT_MODEL = "s3-pro"
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".mp4", ".mov", ".webm"}
 
 
@@ -199,16 +200,57 @@ def clean_script(raw: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
-def apply_pronunciation(text: str) -> str:
-    """pronunciation.tsv：每行「原文<TAB>念法」，用来纠正多音字、缩写、数字读法。"""
-    if not PRON_FILE.exists():
-        return text
-    for line in PRON_FILE.read_text("utf-8").splitlines():
-        if not line.strip() or line.startswith("#") or "\t" not in line:
+def load_phonemes() -> list[tuple[str, str]]:
+    """phonemes.tsv：词 -> 拼音/IPA，长词排前面。"""
+    if not PHONEME_FILE.exists():
+        return []
+    rules = [tuple(l.split("\t", 1)) for l in PHONEME_FILE.read_text("utf-8").splitlines()
+             if "\t" in l and not l.startswith("#")]
+    return sorted(((w.strip(), r.strip()) for w, r in rules), key=lambda x: -len(x[0]))
+
+
+def _tag(ph: str) -> str:
+    return f"<|phoneme_start|>{ph}<|phoneme_end|>"
+
+
+def apply_phonemes(text: str, model: str = "s3-pro") -> str:
+    """给多音字和英文缩写加音标标记。每个位置只匹配一条（最长的那条）。"""
+    rules = load_phonemes()
+    lookup, pats = {}, []
+    for w, r in rules:
+        ipa = r.startswith("/")
+        if ipa and model != "s3-pro":  # 其他模型不认 IPA
             continue
-        src, dst = line.split("\t", 1)
-        text = text.replace(src, dst)
-    return text
+        if not ipa and len(r.split()) != len(w):
+            sys.exit(f"phonemes.tsv：「{w}」有 {len(w)} 个字，但写了 {len(r.split())} 个读音")
+        lookup[w] = r
+        pats.append(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])" if ipa else re.escape(w))
+    if not pats:
+        return text
+
+    def sub(m):
+        w = m.group(0)
+        r = lookup[w]
+        if r.startswith("/"):
+            return _tag(r[1:])
+        return "".join(c if p == "-" else _tag(p) for c, p in zip(w, r.split()))
+
+    return re.sub("|".join(pats), sub, text)
+
+
+def apply_pronunciation(text: str, model: str = "s3-pro") -> str:
+    """先换 pronunciation.tsv（数字、年份等整段替换），再按 phonemes.tsv 标读音。"""
+    if PRON_FILE.exists():
+        for line in PRON_FILE.read_text("utf-8").splitlines():
+            if not line.strip() or line.startswith("#") or "\t" not in line:
+                continue
+            src, dst = line.split("\t", 1)
+            text = text.replace(src, dst)
+    return apply_phonemes(text, model) if model else text
+
+
+# 频道主 2026-12-25 定的语气：有起伏，但不要戏剧腔
+STYLE = "语速稍快，节奏紧凑，沉稳自然，有起伏但不夸张，像跟懂行的朋友分析局势"
 
 
 # 容易读错的多音字：合成前把出现的位置列出来，人工确认后再配音（结果写进 polyphone_report.txt）。
@@ -277,12 +319,12 @@ def cmd_speak(args) -> None:
     script = Path(args.script).resolve()
     if not script.exists():
         sys.exit(f"找不到文稿：{script}")
-    text = apply_pronunciation(clean_script(script.read_text("utf-8")))
+    text = apply_pronunciation(clean_script(script.read_text("utf-8")), "")  # 音标在合成时才加，免得影响切段
     rep_dir = OUTPUT / (args.name or script.stem)
     try:
         rep_dir.mkdir(parents=True, exist_ok=True)
         (rep_dir / "polyphone_report.txt").write_text(polyphone_report(text), "utf-8")
-        print(f"多音字清单：{rep_dir / 'polyphone_report.txt'}（配音前逐条看，读错的加进 pronunciation.tsv）")
+        print(f"多音字清单：{rep_dir / 'polyphone_report.txt'}（配音前逐条看，读错的加进 phonemes.tsv）")
     except Exception as e:  # 清单只是提示，不影响配音
         print("多音字清单没写成：", e)
     plan = build_plan(text, args.chunk, args.gap)  # [(文字, 之后停顿秒数)]
@@ -321,12 +363,13 @@ def cmd_speak(args) -> None:
     for i, chunk in enumerate(chunks, 1):
         out = parts / f"{i:03d}.wav"
         key = f"{i:03d}"
-        same_text = manifest.get(key) == chunk
+        say = (f"[{args.style}] " if args.style else "") + apply_phonemes(chunk, args.model)
+        same_text = manifest.get(key) == say
         if out.exists() and same_text and not (only and i in only):
             continue
         for attempt in range(4):
             try:
-                audio = fa.tts.convert(text=chunk, reference_id=vid, config=config, model=args.model)
+                audio = fa.tts.convert(text=say, reference_id=vid, config=config, model=args.model)
                 out.write_bytes(audio)
                 break
             except Exception as e:  # 网络或限流：退避重试
@@ -335,7 +378,7 @@ def cmd_speak(args) -> None:
                 wait = 2 ** (attempt + 1)
                 print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
                 time.sleep(wait)
-        manifest[key] = chunk
+        manifest[key] = say
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
         print(f"  [{i}/{len(chunks)}] {duration(out):5.1f} 秒  {chunk[:24]}…")
 
@@ -360,8 +403,14 @@ def cmd_speak(args) -> None:
                 f.write(f"file '{silences[k]}'\n")
     base = Path(name).name
     final_wav = work / (f"{base}.wav" if args.wav_only else f"{base}_老颜.wav")
+    # 只滤低频、调音量、限峰值。压缩、均衡、动态 loudnorm 都会让人声变毛糙（2026-12-25 实测），不要加回来。
+    probe = subprocess.run(["ffmpeg", "-hide_banner", "-f", "concat", "-safe", "0", "-i", str(lst),
+                            "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+    gain = -16.7 - float(re.findall(r"I:\s+(-[\d.]+)", probe)[-1])
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", str(final_wav)])
+         "-af", f"highpass=f=60:p=2,volume={gain}dB,aresample=192000,"
+                "alimiter=limit=0.84:attack=5:release=80:level=0,aresample=48000",
+         "-c:a", "pcm_s16le", str(final_wav)])
     final_mp3 = final_wav.with_suffix(".mp3")
     if not args.wav_only:
         run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
@@ -394,8 +443,9 @@ def main() -> None:
     s.add_argument("script", help="文稿路径（.txt 或 .md）")
     s.add_argument("--name", help="输出文件夹名，默认用文稿文件名")
     s.add_argument("--voice", help="声音模型名，默认用第一个克隆的")
-    s.add_argument("--model", default=DEFAULT_MODEL, help="s2.1-pro（默认）/ s2-pro / s1")
-    s.add_argument("--speed", type=float, default=0.95, help="语速 0.5–2.0；频道主 2026-12-11 定为 0.95（第 9 期用的是 1.0，偏快）")
+    s.add_argument("--model", default=DEFAULT_MODEL, help="s3-pro（默认）/ s2.1-pro")
+    s.add_argument("--style", default=STYLE, help="语气指示，写进方括号交给模型；空字符串表示不加")
+    s.add_argument("--speed", type=float, default=1.0, help="保持 1.0：改这个参数会拉伸声音、伤音质；快慢用 --style 的文字来调")
     s.add_argument("--chunk", type=int, default=300, help="每段最多字数，默认 300")
     s.add_argument("--gap", type=float, default=0.35, help="段间停顿秒数")
     s.add_argument("--temperature", type=float, default=0.7)

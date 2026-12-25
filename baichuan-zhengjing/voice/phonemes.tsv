@@ -1,0 +1,113 @@
+# 读音规则（Fish Audio 音标，S2/S3 模型都支持）。每行：词<TAB>读音。
+# 中文：每个字一个拼音+声调（1-4，轻声 5），不用管的字写 -。只会给写了拼音的字加标记。
+# 英文：以 / 开头写 IPA（只有 s3-pro 支持），整个词当一个单词连读。
+# 长词优先：「下调到」先匹配「下调」，不会再被「调到」抢走。以后遇到读错的就在这里加一行。
+# —— 调：tiáo（调整、升降）
+下调	- tiao2
+上调	- tiao2
+微调	- tiao2
+调整	tiao2 -
+调控	tiao2 -
+调节	tiao2 -
+调解	tiao2 -
+协调	- tiao2
+# —— 调：diào（调动、调查）
+调到	diao4 -
+调任	diao4 -
+调往	diao4 -
+调离	diao4 -
+调回	diao4 -
+调入	diao4 -
+借调	- diao4
+平调	- diao4
+调动	diao4 -
+调换	diao4 -
+调查	diao4 -
+民调	- diao4
+强调	- diao4
+# —— 长
+市长	- zhang3
+校长	- zhang3
+首长	- zhang3
+部长	- zhang3
+省长	- zhang3
+成长	- zhang3
+增长	- zhang3
+更长	- chang2
+很长	- chang2
+长得多	chang2 - -
+长远	chang2 -
+延长	- chang2
+# —— 重
+多重	- chong2
+重申	chong2 -
+重演	chong2 -
+重新	chong2 -
+重用	zhong4 -
+重心	zhong4 -
+比重	- zhong4
+# —— 将
+上将	- jiang4
+将领	jiang4 -
+将军衔	jiang4 - -
+# —— 处
+处理	chu3 -
+处境	chu3 -
+处于	chu3 -
+判处	- chu3
+何处	- chu4
+# —— 其他
+当天	dang4 -
+衡量	- liang2
+量一量	liang2 - liang2
+着手	zhuo2 -
+有了着落	- - zhuo2 -
+泄露	- lou4
+暴露	- lu4
+披露	- lu4
+告老还乡	- - huan2 -
+削弱	xue1 -
+削减	xue1 -
+尽快	jin3 -
+供应	gong1 ying4
+提供	- gong1
+应对	ying4 -
+反差	- cha1
+差距	cha1 -
+差异	cha1 -
+顺差	- cha1
+首相	- xiang4
+弹性	tan2 -
+飞弹	- dan4
+空缺	kong4 -
+累积	lei3 -
+累计	lei3 -
+积累	- lei3
+转向	zhuan3 -
+转化	zhuan3 -
+款待	- dai4
+等待	- dai4
+不得不	- de2 -
+得以	de2 -
+鲜明	xian1 -
+曾经	ceng2 -
+曾任	ceng2 -
+更换	geng1 -
+划分	hua4 -
+重庆	chong2 -
+当作	dang4 -
+占有率	- - lv4
+# —— 英文缩写：按单词连读
+APEC	/ˈeɪpɛk
+NATO	/ˈneɪtoʊ
+OPEC	/ˈoʊpɛk
+ASEAN	/ˈɑːsiɑːn
+BRICS	/brɪks
+RCEP	/ˈɑːrsɛp
+UNESCO	/juːˈnɛskoʊ
+UNICEF	/ˈjuːnɪsɛf
+NASA	/ˈnæsə
+Brexit	/ˈbrɛksɪt
+DeepSeek	/ˈdiːpsiːk
+Huawei	/ˈwɑːweɪ
+BYD	/ˌbiː waɪ ˈdiː
