@@ -34,9 +34,15 @@ STATE_FILE = HERE / "voice_state.json"
 PRON_FILE = HERE / "pronunciation.tsv"
 PHONEME_FILE = PRON_FILE.with_name("phonemes.tsv")
 
-VOICE_TITLE = "北京的意志-老颜-1225"  # 默认声音（频道主 2026-12-25 选定，旧默认是 白川政经-老颜-1120）
+VOICE_TITLE = "北京的意志-老颜-1226"  # 默认声音（频道主 2026-12-26 选定：样音先去回音再克隆，旧默认是 北京的意志-老颜-1225）
 DEFAULT_MODEL = "s3-pro"
 AUDIO_EXT = {".wav", ".mp3", ".m4a", ".aac", ".flac", ".ogg", ".opus", ".mp4", ".mov", ".webm"}
+
+
+# 录音棚后期（频道主 2026-12-26 听过 A/B/C 选定 C）。数值是定稿，不要自行加重。
+STUDIO_AF = ("highpass=f=70:p=2,equalizer=f=320:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=0.9:g=2,"
+             "highshelf=f=6000:g=4.5,deesser=i=0.35:m=0.5:f=0.5,volume=6dB,"
+             "acompressor=threshold=-20dB:ratio=2.2:attack=12:release=140:knee=6")
 
 
 # ---------- 通用 ----------
@@ -403,12 +409,12 @@ def cmd_speak(args) -> None:
                 f.write(f"file '{silences[k]}'\n")
     base = Path(name).name
     final_wav = work / (f"{base}.wav" if args.wav_only else f"{base}_老颜.wav")
-    # 只滤低频、调音量、限峰值。压缩、均衡、动态 loudnorm 都会让人声变毛糙（2026-12-25 实测），不要加回来。
+    # 录音棚后期 + 调音量 + 限峰值。不要用动态 loudnorm。
     probe = subprocess.run(["ffmpeg", "-hide_banner", "-f", "concat", "-safe", "0", "-i", str(lst),
-                            "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
+                            "-af", f"{STUDIO_AF},ebur128", "-f", "null", "-"], capture_output=True, text=True).stderr
     gain = -16.7 - float(re.findall(r"I:\s+(-[\d.]+)", probe)[-1])
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
-         "-af", f"highpass=f=60:p=2,volume={gain}dB,aresample=192000,"
+         "-af", f"{STUDIO_AF},volume={gain}dB,aresample=192000,"
                 "alimiter=limit=0.84:attack=5:release=80:level=0,aresample=48000",
          "-c:a", "pcm_s16le", str(final_wav)])
     final_mp3 = final_wav.with_suffix(".mp3")
