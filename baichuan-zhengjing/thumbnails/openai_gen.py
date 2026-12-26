@@ -19,8 +19,8 @@ ap.add_argument("--final", action="store_true", help="频道主已经点头，�
 ap.add_argument("--n", type=int, default=1)
 ap.add_argument("--fidelity", default="", help="input_fidelity：high 尽量保留输入照片的人脸")
 a = ap.parse_args()
-if not a.final and (a.quality != "low" or a.size != "1280x720"):
-    sys.exit("样品只出 1280x720 低画质。频道主确认要做大图后，再加 --final。")
+if not a.final and (a.quality != "low" or a.size not in ("1280x720", "1024x1024")):
+    sys.exit("样品只出 1280x720（封面）或 1024x1024（头像）低画质。频道主确认要做大图后，再加 --final。")
 
 cmd = ["curl", "-sS", "--max-time", "600", "https://api.openai.com/v1/images/edits",
        "-H", "Authorization: Bearer proxy-injected",
@@ -43,7 +43,7 @@ for i, item in enumerate(d["data"], 1):
     raw = p.with_suffix(".raw.png"); raw.write_bytes(base64.b64decode(item["b64_json"]))
     # 原图（高清，上传 YouTube 用）+ 1280x720 预览
     im = Image.open(raw).convert("RGB"); w, h = im.size; nh = round(w * 9 / 16)
-    if abs(h - nh) > 2:  # 不是 16:9 才裁
+    if w != h and abs(h - nh) > 2:  # 不是 16:9 才裁
         top = (h - nh) // 2; im = im.crop((0, top, w, top + nh))
     im.save(p)
     raw.unlink(); print("saved", p, im.size)
