@@ -14,10 +14,13 @@ ap = argparse.ArgumentParser()
 ap.add_argument("prompt"); ap.add_argument("out"); ap.add_argument("images", nargs="+")
 ap.add_argument("--model", default="gpt-image-2")
 ap.add_argument("--size", default="1280x720")  # 16:9 且宽高为 16 的倍数时的最小尺寸（模型有最低像素限制）
-ap.add_argument("--quality", default="high")
+ap.add_argument("--quality", default="low")  # 样品一律低画质，省钱
+ap.add_argument("--final", action="store_true", help="频道主已经点头，才加这个出大图")
 ap.add_argument("--n", type=int, default=1)
 ap.add_argument("--fidelity", default="", help="input_fidelity：high 尽量保留输入照片的人脸")
 a = ap.parse_args()
+if not a.final and (a.quality != "low" or a.size != "1280x720"):
+    sys.exit("样品只出 1280x720 低画质。频道主确认要做大图后，再加 --final。")
 
 cmd = ["curl", "-sS", "--max-time", "600", "https://api.openai.com/v1/images/edits",
        "-H", "Authorization: Bearer proxy-injected",
