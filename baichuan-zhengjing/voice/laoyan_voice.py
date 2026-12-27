@@ -17,6 +17,7 @@ API Key 从环境变量 FISH_API_KEY 读取；在云端会话里由网络代理�
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import os
 import re
@@ -24,7 +25,10 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+import voice_quality as VQ
 
 HERE = Path(__file__).resolve().parent
 SAMPLES = HERE / "samples"
@@ -373,17 +377,35 @@ def cmd_speak(args) -> None:
         same_text = manifest.get(key) == say
         if out.exists() and same_text and not (only and i in only):
             continue
-        for attempt in range(4):
-            try:
-                audio = fa.tts.convert(text=say, reference_id=vid, config=config, model=args.model)
-                out.write_bytes(audio)
-                break
-            except Exception as e:  # 网络或限流：退避重试
-                if attempt == 3:
-                    sys.exit(f"第 {i} 段失败：{e}\n已完成的段落会保留，修好后重跑同一条命令会接着做。")
-                wait = 2 ** (attempt + 1)
-                print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
-                time.sleep(wait)
+        def one(k):
+            for attempt in range(4):
+                try:
+                    data = fa.tts.convert(text=say, reference_id=vid, config=config, model=args.model)
+                    tp = parts / f"{key}_t{k}.wav"
+                    tp.write_bytes(data)
+                    bad = 0
+                    if args.takes > 1:  # 听写一遍，字数对不上的不要
+                        heard = fa.asr.transcribe(audio=data, language="zh", include_timestamps=False).text
+                        only_cn = lambda t: re.sub(r"[^\u4e00-\u9fff]", "", t)
+                        bad = 1 - difflib.SequenceMatcher(None, only_cn(chunk), only_cn(heard), autojunk=False).ratio()
+                    return tp, bad
+                except Exception as e:  # 网络或限流：退避重试
+                    if attempt == 3:
+                        sys.exit(f"第 {i} 段失败：{e}\n已完成的段落会保留，修好后重跑同一条命令会接着做。")
+                    wait = 2 ** (attempt + 1)
+                    print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
+                    time.sleep(wait)
+        with ThreadPoolExecutor(4) as ex:
+            takes = list(ex.map(one, range(1, args.takes + 1)))
+        if len(takes) > 1:  # Fish 每次生成的音质有随机差别：挑最干净、最清楚的一遍
+            low = min(b for _, b in takes)
+            takes = [(VQ.score(VQ.measure(VQ.load(p))), p) for p, b in takes if b <= low + .01]
+            best = max(takes, key=lambda z: z[0])[1]
+        else:
+            best = takes[0][0]
+        out.write_bytes(best.read_bytes())
+        for p in parts.glob(f"{key}_t*.wav"):
+            p.unlink()
         manifest[key] = say
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
         print(f"  [{i}/{len(chunks)}] {duration(out):5.1f} 秒  {chunk[:24]}…")
@@ -399,6 +421,7 @@ def cmd_speak(args) -> None:
             n = p.with_suffix(".n.wav")
             run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-ac", "1", "-ar", "44100",
                  "-af", trim, str(n)])
+            VQ.match_file(n, n)  # 每段音色和音量对齐到频道主认可的标准
             f.write(f"file '{n}'\n")
             if pause > 0:
                 k = f"{pause:.2f}"
@@ -456,6 +479,7 @@ def main() -> None:
     s.add_argument("--gap", type=float, default=0.35, help="段间停顿秒数")
     s.add_argument("--temperature", type=float, default=0.7)
     s.add_argument("--top-p", dest="top_p", type=float, default=0.7)
+    s.add_argument("--takes", type=int, default=5, help="每段生成几遍，自动挑音质最好的一遍（费用按遍数算）")
     s.add_argument("--redo", help="只重做这些段，例如 3,7,12")
     s.add_argument("--wav-only", action="store_true", help="只出 WAV，文件名就是 --name，不加“_老颜”")
 
