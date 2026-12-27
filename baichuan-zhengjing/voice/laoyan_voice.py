@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import json
+import math
 import os
 import re
 import shutil
@@ -29,6 +30,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import voice_quality as VQ
+import voice_studio as VS
 
 HERE = Path(__file__).resolve().parent
 SAMPLES = HERE / "samples"
@@ -369,46 +371,64 @@ def cmd_speak(args) -> None:
     total_chars = sum(len(c) for c in chunks)
     print(f"文稿 {total_chars} 字，分成 {len(chunks)} 段，声音 {args.voice or '默认'}，模型 {args.model}，语速 {args.speed}")
 
-    only = set(int(x) for x in args.redo.split(",")) if args.redo else None
-    for i, chunk in enumerate(chunks, 1):
-        out = parts / f"{i:03d}.wav"
-        key = f"{i:03d}"
-        say = (f"[{args.style}] " if args.style else "") + apply_phonemes(chunk, args.model)
-        same_text = manifest.get(key) == say
-        if out.exists() and same_text and not (only and i in only):
-            continue
-        def one(k):
-            for attempt in range(4):
-                try:
-                    data = fa.tts.convert(text=say, reference_id=vid, config=config, model=args.model)
-                    tp = parts / f"{key}_t{k}.wav"
-                    tp.write_bytes(data)
-                    bad = 0
-                    if args.takes > 1:  # 听写一遍，字数对不上的不要
-                        heard = fa.asr.transcribe(audio=data, language="zh", include_timestamps=False).text
-                        only_cn = lambda t: re.sub(r"[^\u4e00-\u9fff]", "", t)
-                        bad = 1 - difflib.SequenceMatcher(None, only_cn(chunk), only_cn(heard), autojunk=False).ratio()
-                    return tp, bad
-                except Exception as e:  # 网络或限流：退避重试
-                    if attempt == 3:
-                        sys.exit(f"第 {i} 段失败：{e}\n已完成的段落会保留，修好后重跑同一条命令会接着做。")
-                    wait = 2 ** (attempt + 1)
-                    print(f"  第 {i} 段出错（{e}），{wait} 秒后重试")
-                    time.sleep(wait)
-        with ThreadPoolExecutor(4) as ex:
-            takes = list(ex.map(one, range(1, args.takes + 1)))
-        if len(takes) > 1:  # Fish 每次生成的音质有随机差别：挑最干净、最清楚的一遍
-            low = min(b for _, b in takes)
-            takes = [(VQ.score(VQ.measure(VQ.load(p))), p) for p, b in takes if b <= low + .01]
-            best = max(takes, key=lambda z: z[0])[1]
-        else:
-            best = takes[0][0]
-        out.write_bytes(best.read_bytes())
-        for p in parts.glob(f"{key}_t*.wav"):
+    only = set(int(x) for x in args.redo.split(",")) if args.redo else set()
+    says = [(f"[{args.style}] " if args.style else "") + apply_phonemes(c, args.model) for c in chunks]
+    todo = [i for i in range(1, len(chunks) + 1)
+            if i in only or manifest.get(f"{i:03d}") != says[i - 1] or not (parts / f"{i:03d}.wav").exists()]
+    from pypinyin import lazy_pinyin  # 按读音比，听写写成同音字不算错
+    only_cn = lambda t: lazy_pinyin(re.sub(r"[^\u4e00-\u9fff]", "", t))
+    for i in only:  # 指定重做的段：旧的几遍不再参选
+        for p in parts.glob(f"{i:03d}_t*"):
             p.unlink()
-        manifest[key] = say
+
+    def one(job):
+        i, k = job
+        tp = parts / f"{i:03d}_t{k}.wav"
+        tag = tp.with_suffix(".json")  # 记下文字和听写误差，中断后可以接着做
+        if tp.exists() and tag.exists():
+            old = json.loads(tag.read_text("utf-8"))
+            if old["say"] == says[i - 1] and "heard" in old:
+                return i, tp, old["bad"]
+        for attempt in range(4):
+            try:
+                data = fa.tts.convert(text=says[i - 1], reference_id=vid, config=config, model=args.model)
+                heard = fa.asr.transcribe(audio=data, language="zh", include_timestamps=False).text
+                bad = 1 - difflib.SequenceMatcher(None, only_cn(chunks[i - 1]), only_cn(heard), autojunk=False).ratio()
+                tp.write_bytes(data)
+                tag.write_text(json.dumps({"say": says[i - 1], "bad": bad, "heard": heard}, ensure_ascii=False), "utf-8")
+                return i, tp, bad
+            except Exception as e:  # 网络或限流：退避重试
+                if attempt == 3:
+                    raise RuntimeError(f"第 {i} 段失败：{e}\n已完成的会保留，重跑同一条命令会接着做。")
+                time.sleep(2 ** (attempt + 1))
+
+    # 每段生成几遍，用听感评分挑最好的；最好的一遍仍不达标，就再生成一轮
+    cand: dict[int, list] = {i: [] for i in todo}
+    todo_now, best = list(todo), {}
+    for rnd in range(2):
+        if not todo_now:
+            break
+        jobs = [(i, k) for i in todo_now for k in range(rnd * args.takes + 1, (rnd + 1) * args.takes + 1)]
+        print(f"第 {rnd + 1} 轮：{len(todo_now)} 段 × {args.takes} 遍")
+        with ThreadPoolExecutor(5) as ex:
+            got = list(ex.map(one, jobs))
+        sc = VS.score_many([p for _, p, _ in got])
+        for i, p, bad in got:
+            cand[i].append((p, bad, *sc[str(p)]))
+        pitch = sorted(c[4] for v in cand.values() for c in v)[len(got) // 2]
+        for i in todo_now:
+            low = min(c[1] for c in cand[i])
+            # 听感平均分 + 最差的 3 秒 - 音高偏离全片太多的扣分（免得前后像两个人）
+            best[i] = max((c for c in cand[i] if c[1] <= low + .01),
+                          key=lambda c: c[2] + .6 * c[3] - .05 * abs(12 * math.log2(c[4] / pitch)))
+        todo_now = [i for i in todo_now if best[i][2] < 3.9 or best[i][3] < 3.6 or best[i][1] > .05]
+    if best:
+        print("修复嗓音里的沙沙声和房间声…")
+        VS.restore_many([(b[0], parts / f"{i:03d}.wav") for i, b in best.items()])
+        for i, b in sorted(best.items()):
+            manifest[f"{i:03d}"] = says[i - 1]
+            print(f"  [{i:03d}] 听感 {b[2]:.2f}（最差 {b[3]:.2f}）" + ("  ⚠ 听写对不上，请核对" if b[1] > .05 else "") + f"  {chunks[i - 1][:20]}…")
         manifest_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), "utf-8")
-        print(f"  [{i}/{len(chunks)}] {duration(out):5.1f} 秒  {chunk[:24]}…")
 
     # 每段去掉首尾静音，再按计划插入精确的停顿，拼接后统一响度
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
@@ -445,6 +465,9 @@ def cmd_speak(args) -> None:
         run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])
     for p in list(parts.glob("*.n.wav")) + list(silences.values()):
         p.unlink()
+    chk = VS.call("check", final_wav)  # 成片复查：每 4 秒一个分数
+    (work / "音质报告.json").write_text(json.dumps(chk, ensure_ascii=False, indent=1), "utf-8")
+    print(f"成片听感：平均 {chk['平均']}，最低 {chk['最低']}；偏低的位置（秒, 分）：{chk['偏低'] or '没有'}")
     print(f"\n完成：{final_wav}" + ("" if args.wav_only else f"\n      {final_mp3}") + f"\n总时长 {duration(final_wav)/60:.1f} 分钟")
     print(f"某段念得不好：查 {work/'chunks.txt'} 里的编号，然后加 --redo 3,7 重新合成那几段。")
 
@@ -475,7 +498,7 @@ def main() -> None:
     s.add_argument("--model", default=DEFAULT_MODEL, help="s3-pro（默认）/ s2.1-pro")
     s.add_argument("--style", default=STYLE, help="语气指示，写进方括号交给模型；空字符串表示不加")
     s.add_argument("--speed", type=float, default=1.0, help="保持 1.0：改这个参数会拉伸声音、伤音质；快慢用 --style 的文字来调")
-    s.add_argument("--chunk", type=int, default=300, help="每段最多字数，默认 300")
+    s.add_argument("--chunk", type=int, default=70, help="每段最多字数，默认 70（短一点才好逐句挑；长段落后半截容易变糊）")
     s.add_argument("--gap", type=float, default=0.35, help="段间停顿秒数")
     s.add_argument("--temperature", type=float, default=0.7)
     s.add_argument("--top-p", dest="top_p", type=float, default=0.7)
