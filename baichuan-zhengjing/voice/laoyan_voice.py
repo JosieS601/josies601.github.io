@@ -435,6 +435,7 @@ def cmd_speak(args) -> None:
     # 每段去掉首尾静音，再按计划插入精确的停顿，拼接后统一响度
     trim = ("silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,"
             "areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse")
+    times, clock = [], 0.0
     lst = work / "concat.txt"
     silences: dict[str, Path] = {}
     with lst.open("w", encoding="utf-8") as f:
@@ -444,14 +445,21 @@ def cmd_speak(args) -> None:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(p), "-ac", "1", "-ar", "44100",
                  "-af", trim, str(n)])
             VQ.match_file(n, n)  # 每段音色和音量对齐到频道主认可的标准
+            q = n.with_suffix(".q.wav")  # 统一成和静音文件一样的格式，否则拼接时停顿会变成一半长
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(n), "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(q)])
+            q.replace(n)
             f.write(f"file '{n}'\n")
+            dn = duration(n)
+            times.append([round(clock, 3), round(clock + dn, 3), chunks[i - 1]])  # 每段在成品里的起止秒数，剪辑对时用
+            clock += dn + pause
             if pause > 0:
                 k = f"{pause:.2f}"
                 if k not in silences:
                     silences[k] = work / f"sil_{k}.wav"
                     run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
-                         "anullsrc=r=44100:cl=mono", "-t", k, str(silences[k])])
+                         "anullsrc=r=44100:cl=mono", "-t", k, "-c:a", "pcm_s16le", str(silences[k])])
                 f.write(f"file '{silences[k]}'\n")
+    (work / "段落时间.json").write_text(json.dumps(times, ensure_ascii=False, indent=0), "utf-8")
     base = Path(name).name
     final_wav = work / (f"{base}.wav" if args.wav_only else f"{base}_老颜.wav")
     # 录音棚后期 + 调音量 + 限峰值。不要用动态 loudnorm。
@@ -462,6 +470,8 @@ def cmd_speak(args) -> None:
          "-af", f"{STUDIO_AF},volume={gain}dB,aresample=192000,"
                 "alimiter=limit=0.84:attack=5:release=80:level=0,aresample=48000",
          "-c:a", "pcm_s16le", str(final_wav)])
+    if abs(duration(final_wav) - times[-1][1]) > .5:
+        print(f"⚠ 成品 {duration(final_wav):.1f} 秒，应该是 {times[-1][1]:.1f} 秒，拼接有问题，先别用")
     final_mp3 = final_wav.with_suffix(".mp3")
     if not args.wav_only:
         run(["ffmpeg", "-y", "-v", "error", "-i", str(final_wav), "-b:a", "192k", str(final_mp3)])

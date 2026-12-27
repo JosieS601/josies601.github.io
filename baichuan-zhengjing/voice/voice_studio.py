@@ -119,7 +119,12 @@ def cmd_score(files):
 
 
 def cmd_check(path):
-    v = scorer()(load16(path), 4, 4)
+    f, x = scorer(), load16(path)
+    v = f(x, 4, 4)
+    for k, (a, b) in enumerate(v):  # 窗口正好切在停顿上会误报：偏低的位置前后各挪一点再量，取中位数；真有问题的地方怎么挪都低
+        if b < 3.8:
+            t = [b] + [w[0][1] for o in (-1.3, -.7, .7, 1.3) if a + o >= 0 and (w := f(x[int((a + o) * 16000):int((a + o + 4) * 16000)], 4, 4))]
+            v[k] = (a, sorted(t)[len(t) // 2])
     s = [b for _, b in v]
     return {"平均": round(sum(s) / len(s), 2), "最低": round(min(s), 2),
             "偏低": [[a, round(b, 2)] for a, b in v if b < 3.8], "逐段": [[a, round(b, 2)] for a, b in v]}
