@@ -233,7 +233,7 @@ def apply_phonemes(text: str, model: str = "s3-pro") -> str:
         ipa = r.startswith("/")
         if ipa and model != "s3-pro":  # 其他模型不认 IPA
             continue
-        if not ipa and len(r.split()) != len(w):
+        if not ipa and not r.startswith("=") and len(r.split()) != len(w):
             sys.exit(f"phonemes.tsv：「{w}」有 {len(w)} 个字，但写了 {len(r.split())} 个读音")
         lookup[w] = r
         pats.append(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])" if ipa else re.escape(w))
@@ -245,6 +245,8 @@ def apply_phonemes(text: str, model: str = "s3-pro") -> str:
         r = lookup[w]
         if r.startswith("/"):
             return _tag(r[1:])
+        if r.startswith("="):  # 直接换成同音字：拼音标记不管用时才用
+            return r[1:]
         return "".join(c if p == "-" else _tag(p) for c, p in zip(w, r.split()))
 
     return re.sub("|".join(pats), sub, text)
