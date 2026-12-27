@@ -170,7 +170,10 @@ def cmd_clone(args) -> None:
 
 def find_voice_id(fa, title: str | None = None) -> str:
     state = load_state()
-    title = title or state.get("default") or VOICE_TITLE
+    # 频道主 2026-12-27：以前的样音声音一律不用。只认 VOICE_TITLE，不看本机旧记录里的 default
+    title = title or VOICE_TITLE
+    if title != VOICE_TITLE:
+        sys.exit(f"声音“{title}”是以前的样音，频道主不让再用。去掉 --voice，默认就是“{VOICE_TITLE}”。")
     vid = state.get("voices", {}).get(title)
     if vid:
         return vid
@@ -181,7 +184,7 @@ def find_voice_id(fa, title: str | None = None) -> str:
         sys.exit(f"找不到声音模型“{title}”，先运行 prepare 和 clone。")
     vid = items[0].id
     state.setdefault("voices", {})[title] = vid
-    state.setdefault("default", title)
+    state["default"] = title
     save_state(state)
     return vid
 
