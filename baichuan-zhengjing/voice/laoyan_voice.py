@@ -510,7 +510,7 @@ def main() -> None:
     s.add_argument("script", help="文稿路径（.txt 或 .md）")
     s.add_argument("--name", help="输出文件夹名，默认用文稿文件名")
     s.add_argument("--voice", help="声音模型名，默认用第一个克隆的")
-    s.add_argument("--model", default=DEFAULT_MODEL, help="s3-pro（默认）/ s2.1-pro")
+    s.add_argument("--model", default=DEFAULT_MODEL, choices=["s3-pro"], help="只用 s3-pro。s2.1-pro 是旧一代，频道主 2026-12-31 听过后禁用")
     s.add_argument("--style", default=STYLE, help="语气指示，写进方括号交给模型；空字符串表示不加")
     s.add_argument("--speed", type=float, default=1.0, help="保持 1.0：改这个参数会拉伸声音、伤音质；快慢用 --style 的文字来调")
     s.add_argument("--chunk", type=int, default=70, help="每段最多字数，默认 70（短一点才好逐句挑；长段落后半截容易变糊）")
